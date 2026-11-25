@@ -1,0 +1,2361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTME 2026: General Mock Session — JAMB Exam Server</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Sans Local Font Face -->
+  <style>
+    @font-face {
+      font-family: 'Google Sans';
+      src: url('fonts/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    body {
+      font-family: 'Google Sans', sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .jamb-hero-bg {
+      background: #004724 !important;
+      background: linear-gradient(180deg, #004724 0%, #003319 100%) !important;
+    }
+
+    .jamb-card-bg {
+      background-color: #28573f !important;
+    }
+
+    @keyframes feedItemIn {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-feed-in {
+      animation: feedItemIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            jamb: {
+              DEFAULT: '#006633',
+              dark: '#004724',
+              deep: '#003319',
+              light: '#f0f9f3',
+              gold: '#D4AF37',
+              darkgold: '#B89726'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-screen overflow-hidden bg-[#F6F7F9] font-sans text-neutral-800 antialiased flex flex-col">
+
+  <!-- ============================================== -->
+  <!-- Page Loader Simulation (JAMB Logo)             -->
+  <!-- ============================================== -->
+  <div id="pageLoader" class="fixed inset-0 z-50 bg-[#F6F7F9] flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="flex flex-col items-center gap-4">
+      <div class="relative flex items-center justify-center size-24 bg-white rounded-3xl shadow-sm border border-gray-200">
+        <img src="logo.png" alt="JAMB Logo" class="size-16 object-contain animate-pulse">
+        <div class="absolute -inset-1.5 rounded-[1.75rem] border-2 border-jamb/20 border-t-jamb animate-spin"></div>
+      </div>
+      <div class="text-center">
+        <div class="text-sm font-bold text-gray-900 tracking-tight">Please wait...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Scrollable Center Canvas (Hero + Table)        -->
+  <!-- ============================================== -->
+  <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col">
+    
+    <!-- Unified Top Hero Section (Calm JAMB Forest) -->
+    <div class="max-w-8xl w-full mx-auto sm:px-6 lg:px-8 sm:pt-3 shrink-0">
+      <div class="jamb-hero-bg bg-[#004724] bg-gradient-to-b from-[#004724] to-[#003319] sm:rounded-3xl shadow-sm text-white overflow-hidden relative border-b sm:border border-white/10" style="background: linear-gradient(180deg, #004724 0%, #003319 100%);">
+        
+        <!-- Ambient Background Glow -->
+        <div class="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-emerald-400/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-jamb-gold/10 blur-3xl pointer-events-none"></div>
+
+        <!-- Topbar Header -->
+        <div class="px-5 sm:px-7 py-4 flex items-center justify-between border-b border-white/10 relative z-10">
+          
+          <!-- Left: Back Button + Logo & Brand -->
+          <div class="flex items-center gap-3">
+            <a 
+              href="app.html" 
+              class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-semibold border border-white/15 transition-colors cursor-pointer mr-1"
+              title="Return to Exams Dashboard"
+            >
+              <svg class="size-4 text-emerald-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+              </svg>
+              <span>Back</span>
+            </a>
+            <div class="bg-white/95 p-1 rounded-xl shadow-sm flex items-center justify-center">
+              <img src="logo.png" alt="JAMB Logo" class="h-8 w-auto object-contain">
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="text-base font-bold text-white tracking-tight">Exam Server</span>
+            </div>
+          </div>
+
+          <!-- Right: User Profile & Dropdown -->
+          <div class="relative">
+            <button 
+              type="button" 
+              id="userMenuButton"
+              onclick="toggleUserMenu()"
+              class="flex items-center gap-2.5 p-1 sm:px-3 sm:py-1.5 rounded-xl hover:bg-white/10 transition-colors border border-transparent hover:border-white/15 cursor-pointer focus:outline-none"
+            >
+              <div class="size-8 rounded-full bg-white/20 border border-white/30 text-white font-bold text-xs flex items-center justify-center shrink-0">
+                DA
+              </div>
+              <div class="hidden sm:flex flex-col text-left">
+                <span class="text-xs font-semibold text-white leading-tight">Center 10001</span>
+                <span class="text-[11px] text-emerald-200/80 leading-tight">Abuja</span>
+              </div>
+              <svg class="size-4 text-emerald-200 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            <!-- Profile Dropdown Menu -->
+            <div 
+              id="userDropdown"
+              class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-gray-200 shadow-xl py-1.5 z-50 transition-all text-xs text-neutral-800"
+            >
+              <div class="px-3.5 py-2.5 border-b border-gray-100">
+                <p class="font-semibold text-gray-900">Center 10001</p>
+                <p class="text-[11px] text-gray-500  mt-0.5">Abuja</p>
+              </div>
+              <div class="py-1">
+                <a href="app.html" class="flex items-center gap-2.5 px-3.5 py-2 text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors">
+                  <svg class="size-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                  </svg>
+                  <span>Exams List</span>
+                </a>
+              </div>
+              <div class="pt-1 border-t border-gray-100">
+                <a href="login.html" class="flex items-center gap-2.5 px-3.5 py-2 text-rose-600 hover:bg-rose-50 transition-colors font-medium">
+                  <svg class="size-4 text-rose-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                  </svg>
+                  <span>Log out</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hero Body: Exam Overview & Action Buttons -->
+        <div class="px-5 sm:px-7 pt-6 pb-7 space-y-5 relative z-10">
+          
+          <!-- Title Row & Control Buttons -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            
+            <!-- Left: Exam Identity & Live Status -->
+            <div>
+              <div class="flex items-center gap-2.5 flex-wrap">
+                <h1 id="examHeroTitle" class="text-2xl sm:text-3xl font-bold text-white tracking-tight m-0">
+                  UTME 2026: General Mock Session
+                </h1>
+              </div>
+              <div class="flex gap-1 items-center mt-3">
+                    <!-- Dynamic Status Badge -->
+                    <span id="examMainStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-amber-50 text-amber-800 border border-amber-200/80">
+                    Not activated
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+                    BVM enabled
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+                    BVM pushed
+                    </span>
+              </div>
+              <p class="text-sm text-emerald-100/80 mt-1 m-0 flex items-center gap-2 flex-wrap">
+                <span id="examHeroSchedule">Scheduled: Today, 07:30 AM (120 mins)</span>
+              </p>
+            </div>
+
+            <!-- Right: Action Buttons -->
+            <div class="flex items-center gap-2.5 shrink-0 flex-wrap">
+              
+              <!-- Activate / Start Exam Flow Button -->
+              <button 
+                type="button" 
+                id="examFlowBtn"
+                onclick="openActivateModal()"
+                class="px-4 py-2 text-xs font-semibold rounded-xl bg-white text-gray-900 hover:bg-emerald-50 transition-all flex items-center gap-2 shadow-sm cursor-pointer"
+              >
+                <svg class="size-4 text-jamb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                </svg>
+                <span id="examFlowBtnText">Activate exam</span>
+              </button>
+
+              <!-- Upload Dropdown -->
+              <div class="relative">
+                <button 
+                  type="button" 
+                  id="uploadMenuButton"
+                  onclick="toggleUploadMenu()"
+                  class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-[#28573f] hover:bg-[#2d6247] border border-white/15 text-white transition-colors flex items-center gap-2 cursor-pointer shadow-sm focus:outline-none"
+                >
+                  <svg class="size-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                  </svg>
+                  <span>Upload</span>
+                  <svg class="size-3.5 text-emerald-200 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                <!-- Dropdown Menu -->
+                <div 
+                  id="uploadDropdown"
+                  class="hidden absolute right-0 mt-2 w-52 rounded-xl bg-white border border-gray-200 shadow-xl py-1.5 z-50 transition-all text-xs text-neutral-800"
+                >
+                  <button 
+                    type="button" 
+                    onclick="openUploadExamModal()"
+                    class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors text-left cursor-pointer"
+                  >
+                    <svg class="size-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                    </svg>
+                    <span>Upload exam</span>
+                  </button>
+
+                  <button 
+                    type="button" 
+                    onclick="openUploadAnalyticsModal()"
+                    class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors text-left cursor-pointer"
+                  >
+                    <svg class="size-4 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                    </svg>
+                    <span>Upload analytics data</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Reports & Logs Dropdown -->
+              <div class="relative">
+                <button 
+                  type="button" 
+                  id="reportsMenuButton"
+                  onclick="toggleReportsMenu()"
+                  class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-[#28573f] hover:bg-[#2d6247] border border-white/15 text-white transition-colors flex items-center gap-2 cursor-pointer shadow-sm focus:outline-none"
+                >
+                  <svg class="size-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                  <span>Reports</span>
+                  <svg class="size-3.5 text-emerald-200 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                <!-- Dropdown Menu -->
+                <div 
+                  id="reportsDropdown"
+                  class="hidden absolute right-0 mt-2 w-56 rounded-xl bg-white border border-gray-200 shadow-xl py-1.5 z-50 transition-all text-xs text-neutral-800"
+                >
+                  <div class="px-3.5 py-2 border-b border-gray-100 text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                    Session Actions
+                  </div>
+
+                  <!-- Option 1: Log Technical Report -->
+                  <button 
+                    type="button" 
+                    onclick="openLogReportModal()"
+                    class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors text-left cursor-pointer"
+                  >
+                    <svg class="size-4 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                    </svg>
+                    <span>Log technical report</span>
+                  </button>
+
+                  <!-- Option 2: Log Technical Issue -->
+                  <button 
+                    type="button" 
+                    onclick="openLogIssueModal()"
+                    class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-colors text-left cursor-pointer"
+                  >
+                    <svg class="size-4 text-amber-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    <span>Log technical issue</span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- ============================================== -->
+          <!-- 5 Stats Cards for this Exam                    -->
+          <!-- ============================================== -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2">
+            
+            <!-- Card 1: Total Candidates -->
+            <div class="rounded-2xl bg-[#28573f] p-4 border border-white/10 text-white transition-all hover:bg-[#2d6247] hover:border-white/20" style="background-color: #28573f;">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="bg-emerald-400/20 text-emerald-300 border border-emerald-400/30 rounded-xl size-9 flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                  </svg>
+                </span>
+                <span class="text-white/80 text-xs sm:text-sm font-semibold">Total Candidates</span>
+              </div>
+              <div class="font-bold text-2xl sm:text-3xl text-white tracking-tight">250</div>
+            </div>
+
+            <!-- Card 2: Total Started -->
+            <div class="rounded-2xl bg-[#28573f] p-4 border border-white/10 text-white transition-all hover:bg-[#2d6247] hover:border-white/20" style="background-color: #28573f;">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="bg-sky-400/20 text-sky-300 border border-sky-400/30 rounded-xl size-9 flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+                  </svg>
+                </span>
+                <span class="text-white/80 text-xs sm:text-sm font-semibold">Total Started</span>
+              </div>
+              <div class="font-bold text-2xl sm:text-3xl text-white tracking-tight">248</div>
+            </div>
+
+            <!-- Card 3: Total Ended -->
+            <div class="rounded-2xl bg-[#28573f] p-4 border border-white/10 text-white transition-all hover:bg-[#2d6247] hover:border-white/20" style="background-color: #28573f;">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="bg-teal-400/20 text-teal-300 border border-teal-400/30 rounded-xl size-9 flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <span class="text-white/80 text-xs sm:text-sm font-semibold">Total Ended</span>
+              </div>
+              <div class="font-bold text-2xl sm:text-3xl text-white tracking-tight">182</div>
+            </div>
+
+            <!-- Card 4: BVM Verified -->
+            <div class="rounded-2xl bg-[#28573f] p-4 border border-white/10 text-white transition-all hover:bg-[#2d6247] hover:border-white/20" style="background-color: #28573f;">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="bg-indigo-400/20 text-indigo-300 border border-indigo-400/30 rounded-xl size-9 flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 0v5.25m0 0a3 3 0 003 3h.375" />
+                  </svg>
+                </span>
+                <span class="text-white/80 text-xs sm:text-sm font-semibold">BVM Verified</span>
+              </div>
+              <div class="font-bold text-2xl sm:text-3xl text-white tracking-tight">
+                250 <span class="text-xs font-normal text-emerald-300 ml-1">100%</span>
+              </div>
+            </div>
+
+            <!-- Card 5: Rescheduled -->
+            <div class="rounded-2xl bg-[#28573f] p-4 border border-white/10 text-white transition-all hover:bg-[#2d6247] hover:border-white/20 col-span-2 sm:col-span-1" style="background-color: #28573f;">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 rounded-xl size-9 flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <span class="text-white/80 text-xs sm:text-sm font-semibold">Rescheduled</span>
+              </div>
+              <div class="font-bold text-2xl sm:text-3xl text-white tracking-tight" id="statRescheduledCount">2</div>
+            </div>
+
+            <div class="rounded-2xl bg-[#28573f] p-4 border border-white/10 text-white transition-all hover:bg-[#2d6247] hover:border-white/20 col-span-2 sm:col-span-1" style="background-color: #28573f;">
+              <div class="flex items-center gap-2.5 mb-3">
+                <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 rounded-xl size-9 flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </span>
+                <span class="text-white/80 text-xs sm:text-sm font-semibold">Items flagged</span>
+              </div>
+              <div class="font-bold text-2xl sm:text-3xl text-white tracking-tight" id="statRescheduledCount">2</div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Lower Section: Candidates Table & Search Controls -->
+    <main class="max-w-8xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-4 flex-1">
+      
+      <!-- Search, Filters, and Candidate Controls -->
+      <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+        
+        <!-- Search Input -->
+        <div class="relative w-full sm:w-96">
+          <svg class="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="text" 
+            id="candidateSearchInput"
+            oninput="filterCandidatesTable()"
+            placeholder="Search candidate name, reg number" 
+            class="h-10 w-full pl-9 pr-3.5 rounded-xl border border-gray-200 text-sm bg-white text-gray-900 placeholder-gray-400 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all"
+          />
+        </div>
+
+        <!-- Filter Dropdown & Status -->
+        <div class="flex items-center gap-3 w-full sm:w-auto">
+          <select 
+            id="candidateStatusFilter"
+            onchange="filterCandidatesTable()"
+            class="h-10 px-3.5 rounded-xl border border-gray-200 text-xs font-medium bg-white text-gray-700 focus:outline-none focus:border-jamb cursor-pointer"
+          >
+            <option value="all">All Candidates (250)</option>
+            <option value="active">Active Session</option>
+            <option value="ended">Finished / Ended</option>
+            <option value="swapped">Computer Swapped</option>
+            <option value="rescheduled">Rescheduled</option>
+          </select>
+        </div>
+
+      </div>
+
+      <!-- Bulk Actions Toolbar (Revealed when 1 or more candidates are checked) -->
+      <div 
+        id="bulkActionsToolbar" 
+        class="hidden bg-emerald-50 border border-emerald-200/80 rounded-xl px-4 py-2.5 flex items-center justify-between transition-all"
+      >
+        <div class="flex items-center gap-2">
+          <span class="size-2 rounded-full bg-jamb"></span>
+          <span class="text-xs font-bold text-gray-900" id="selectedCountText">0 candidates selected</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button 
+            type="button" 
+            onclick="triggerBulkAction('malpractice')"
+            class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+          >
+            <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+            </svg>
+            <span>Report Malpractice</span>
+          </button>
+
+          <button 
+            type="button" 
+            onclick="triggerBulkAction('reschedule')"
+            class="px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+          >
+            <svg class="size-3.5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Reschedule</span>
+          </button>
+
+          <button 
+            type="button" 
+            onclick="triggerBulkAction('release_ip')"
+            class="px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+          >
+            <svg class="size-3.5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+            </svg>
+            <span>Release IP</span>
+          </button>
+
+          <button 
+            type="button" 
+            onclick="triggerBulkAction('allow_relogin')"
+            class="px-3 py-1.5 rounded-lg bg-white border border-gray-300 hover:bg-gray-50 text-gray-800 text-xs font-semibold transition-colors flex items-center gap-1.5 cursor-pointer shadow-xs"
+          >
+            <svg class="size-3.5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+            </svg>
+            <span>Allow Relogin</span>
+          </button>
+
+          <button 
+            type="button" 
+            onclick="clearAllSelections()"
+            class="px-2.5 py-1.5 text-xs text-gray-500 hover:text-gray-800 font-medium transition-colors cursor-pointer"
+          >
+            Deselect
+          </button>
+        </div>
+      </div>
+
+      <!-- Candidates Table -->
+      <div class="bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-gray-200 text-gray-600 font-semibold uppercase">
+                <th class="py-3.5 px-4 w-10 text-center">
+                  <input 
+                    type="checkbox" 
+                    id="selectAllCheckbox" 
+                    onchange="toggleSelectAllCandidates(this)"
+                    class="rounded text-jamb focus:ring-jamb/20 size-4 cursor-pointer accent-[#006633]"
+                  />
+                </th>
+                <th class="py-3.5 px-4">Name & ID</th>
+                <th class="py-3.5 px-4">Status</th>
+                <th class="py-3.5 px-4">Duration</th>
+                <th class="py-3.5 px-4">Logins</th>
+                <th class="py-3.5 px-4">IP released</th>
+                <th class="py-3.5 px-4">Attempted</th>
+                <th class="py-3.5 px-5 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="candidatesTableBody" class="divide-y divide-gray-100">
+              <!-- Dynamically populated via JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Table Pagination Design -->
+        <div class="px-5 py-3.5 border-t border-gray-200 bg-white flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-gray-500">
+          <div class="flex items-center gap-1 text-gray-600">
+            <span>Showing</span>
+            <span class="font-semibold text-gray-900">1</span>
+            <span>to</span>
+            <span class="font-semibold text-gray-900">10</span>
+            <span>of</span>
+            <span class="font-semibold text-gray-900">250</span>
+            <span>candidates</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" class="px-2.5 py-1.5 rounded-lg border border-gray-200 text-gray-500 hover:bg-gray-50 text-xs font-medium transition-colors cursor-pointer flex items-center gap-1">
+              <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+              </svg>
+              <span>Previous</span>
+            </button>
+            <button type="button" class="size-7 rounded-lg bg-jamb text-white font-semibold text-xs flex items-center justify-center shadow-xs">1</button>
+            <button type="button" class="size-7 rounded-lg text-gray-700 hover:bg-gray-100 text-xs font-medium flex items-center justify-center transition-colors">2</button>
+            <button type="button" class="size-7 rounded-lg text-gray-700 hover:bg-gray-100 text-xs font-medium flex items-center justify-center transition-colors">3</button>
+            <span class="px-1 text-gray-400">...</span>
+            <button type="button" class="size-7 rounded-lg text-gray-700 hover:bg-gray-100 text-xs font-medium flex items-center justify-center transition-colors">25</button>
+            <button type="button" class="px-2.5 py-1.5 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 text-xs font-medium transition-colors cursor-pointer flex items-center gap-1">
+              <span>Next</span>
+              <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Always-Visible Pinned Footer                   -->
+  <!-- ============================================== -->
+  <footer class="border-t border-gray-200 bg-white shrink-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">
+      <div class="flex items-center gap-2">
+        <img src="logo.png" alt="JAMB Logo" class="h-5 w-auto object-contain">
+        <span>&copy; 2026 Joint Admissions and Matriculation Board (JAMB).</span>
+      </div>
+      <div class="flex items-center gap-3 text-[11px] text-gray-400">
+        <span>All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================== -->
+  <!-- Reusable Confirmation Modal (Activate / Start) -->
+  <!-- ============================================== -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-md p-6 overflow-hidden flex flex-col">
+      <div class="flex items-start justify-between">
+        <div id="confirmModalIconContainer" class="size-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-jamb shrink-0">
+          <svg id="confirmModalIcon" class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <button 
+          type="button" 
+          onclick="closeConfirmModal()" 
+          class="text-gray-400 hover:text-gray-600 size-8 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors cursor-pointer"
+          aria-label="Close"
+        >
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      
+      <div class="mt-3">
+        <h3 id="confirmModalTitle" class="text-base font-bold text-gray-900 tracking-tight">Activate Examination</h3>
+        <p id="confirmModalDesc" class="text-xs text-gray-500 mt-1 leading-relaxed">
+          Are you sure you want to activate this examination?
+        </p>
+      </div>
+
+      <!-- Authentication Section -->
+      <div class="mt-4 pt-4 border-t border-gray-100">
+        <div>
+          <label for="confirmPassword" class="block text-[11px] font-bold text-gray-700 uppercase mb-1">
+            Password
+          </label>
+          <div class="relative">
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              placeholder="Enter center password" 
+              class="w-full h-10 px-3.5 pr-10 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all placeholder:text-gray-400"
+            />
+            <button 
+              type="button" 
+              onclick="togglePasswordVisibility('confirmPassword', this)" 
+              class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer p-0.5"
+              aria-label="Toggle password visibility"
+            >
+              <svg class="size-4 eye-icon-show" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <svg class="size-4 eye-icon-hide hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex items-center justify-end gap-2.5">
+        <button 
+          type="button" 
+          onclick="closeConfirmModal()" 
+          class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition-colors cursor-pointer"
+        >
+          Cancel
+        </button>
+        <button 
+          type="button" 
+          id="confirmProceedBtn" 
+          onclick="onConfirmProceed()" 
+          class="px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer"
+        >
+          Proceed
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Force Reschedule Exam Modal                    -->
+  <!-- ============================================== -->
+  <div id="forceRescheduleModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-md p-6 overflow-hidden flex flex-col">
+      <div class="flex items-start justify-between">
+        <div class="size-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-jamb shrink-0">
+          <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <button 
+          type="button" 
+          onclick="closeForceRescheduleModal()" 
+          class="text-gray-400 hover:text-gray-600 size-8 rounded-lg flex items-center justify-center hover:bg-gray-100 transition-colors cursor-pointer"
+          aria-label="Close"
+        >
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      
+      <div class="mt-3">
+        <h3 class="text-base font-bold text-gray-900 tracking-tight">Force Reschedule Examination</h3>
+        <p class="text-xs text-gray-500 mt-1 leading-relaxed">
+          Provide the details below to reschedule this examination session.
+        </p>
+      </div>
+
+      <!-- BVM Notice -->
+      <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 flex items-start gap-2.5 text-amber-800">
+        <svg class="size-4 text-amber-600 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+        </svg>
+        <span class="text-xs font-semibold leading-snug">
+          Please ensure that the BVM has been pushed before proceeding!
+        </span>
+      </div>
+
+      <form id="forceRescheduleForm" onsubmit="submitForceReschedule(event)" class="mt-4 space-y-4">
+        <!-- Reason for reschedule -->
+        <div>
+          <label for="forceRescheduleReason" class="block text-[11px] font-bold text-gray-700 uppercase mb-1">
+            Reason for reschedule
+          </label>
+          <textarea 
+            id="forceRescheduleReason" 
+            rows="3" 
+            required
+            placeholder="State the reason for rescheduling this examination..." 
+            class="w-full p-3 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all placeholder:text-gray-400"
+          ></textarea>
+        </div>
+
+        <!-- Center Reuse Option (Consistent with Candidate Reschedule Modal) -->
+        <div class="flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 border border-gray-200/80">
+          <input 
+            type="checkbox" 
+            id="forceRescheduleReuseCenterCheckbox" 
+            class="rounded text-jamb focus:ring-jamb/20 size-4 cursor-pointer accent-[#006633]"
+          />
+          <label for="forceRescheduleReuseCenterCheckbox" class="text-xs font-medium text-gray-700 cursor-pointer select-none">
+            Can center be reused?
+          </label>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-2.5">
+          <button 
+            type="button" 
+            onclick="closeForceRescheduleModal()" 
+            class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-xl transition-colors cursor-pointer"
+          >
+            Cancel
+          </button>
+          <button 
+            type="submit" 
+            class="px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer"
+          >
+            Proceed & Reschedule
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Log Technical Report Modal                     -->
+  <!-- ============================================== -->
+  <div id="logReportModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-lg p-6 overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div class="flex items-center gap-2">
+          <div class="size-2 rounded-full bg-jamb"></div>
+          <h3 class="text-sm font-bold text-gray-900">Log Technical Report</h3>
+        </div>
+        <button type="button" onclick="closeLogReportModal()" class="text-gray-400 hover:text-gray-700 size-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer">
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="technicalReportForm" onsubmit="submitTechnicalReport(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Report Title</label>
+          <input 
+            type="text" 
+            id="reportTitleInput" 
+            required 
+            placeholder="e.g. Session Technical Audit & Infrastructure Summary" 
+            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 font-medium focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Report Details</label>
+          <textarea 
+            id="reportDetailsInput" 
+            rows="5" 
+            required 
+            placeholder="Document overall workstation uptime, LAN latency, power telemetry, and examination audit findings..." 
+            class="w-full p-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all"
+          ></textarea>
+        </div>
+        <div class="pt-3 border-t border-gray-100 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeLogReportModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer">Submit Report</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Log Technical Issue Modal                      -->
+  <!-- ============================================== -->
+  <div id="logIssueModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-lg p-6 overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <div class="flex items-center gap-2">
+          <div class="size-2 rounded-full bg-amber-500"></div>
+          <h3 class="text-sm font-bold text-gray-900">Log Technical Issue</h3>
+        </div>
+        <button type="button" onclick="closeLogIssueModal()" class="text-gray-400 hover:text-gray-700 size-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer">
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="technicalIssueForm" onsubmit="submitTechnicalIssue(event)" class="mt-4 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Issue Title</label>
+          <input 
+            type="text" 
+            id="issueTitleInput" 
+            required 
+            placeholder="e.g. Workstation switch port intermittent packet drop on Pod 3" 
+            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 font-medium focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Category</label>
+          <select 
+            id="issueCategoryInput" 
+            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 cursor-pointer"
+          >
+            <option value="Network & Connectivity">Network & Connectivity</option>
+            <option value="Hardware / Workstation">Hardware / Workstation</option>
+            <option value="Biometric Scanner">Biometric Scanner</option>
+            <option value="Power & Facility">Power & Facility</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1.5">Issue Details</label>
+          <textarea 
+            id="issueDetailsInput" 
+            rows="4" 
+            required 
+            placeholder="Describe the technical symptom, affected nodes, and remediation steps taken..." 
+            class="w-full p-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all"
+          ></textarea>
+        </div>
+        <div class="pt-3 border-t border-gray-100 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeLogIssueModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer">Log Incident</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Candidate Action Modal (Malpractice / Reschedule) -->
+  <!-- ============================================== -->
+  <div id="candidateActionModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-gray-200 shadow-2xl w-full max-w-md p-6 overflow-hidden flex flex-col">
+      <div class="flex items-center justify-between pb-3 border-b border-gray-100">
+        <h3 id="candidateActionModalTitle" class="text-sm font-bold text-gray-900">Candidate Action</h3>
+        <button type="button" onclick="closeCandidateActionModal()" class="text-gray-400 hover:text-gray-700 size-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer">
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mt-4 space-y-3">
+        <div class="p-3 rounded-xl bg-gray-50 border border-gray-200/80">
+          <span class="text-[10px] font-bold text-gray-400 uppercase block">Target Candidate(s)</span>
+          <span id="candidateActionTargetText" class="text-xs font-bold text-gray-900 block mt-0.5">CHUKWUMA, Emmanuel Obinna</span>
+        </div>
+
+        <div id="malpracticeFields" class="space-y-3">
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Violation Category</label>
+            <select id="malpracticeCategorySelect" class="w-full h-9 px-3 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 focus:outline-none focus:border-jamb cursor-pointer">
+              <option value="Contraband Communication Device">Contraband Communication Device</option>
+              <option value="Unauthorized Collusion & Screen Glancing">Unauthorized Collusion & Screen Glancing</option>
+              <option value="Impersonation Attempt">Impersonation Attempt</option>
+              <option value="Unauthorized Inscription / Materials">Unauthorized Inscription / Materials</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider mb-1">Details</label>
+            <textarea 
+              id="malpracticeDetailsInput"
+              rows="3" 
+              placeholder="State observations, confiscated exhibits, and witness credentials..." 
+              class="w-full p-2.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 focus:outline-none focus:border-jamb"
+            ></textarea>
+          </div>
+        </div>
+
+        <!-- Reschedule Specific Fields -->
+        <div id="rescheduleFields" class="space-y-3 hidden">
+          <div class="flex items-center gap-2.5 p-3 rounded-xl bg-gray-50 border border-gray-200/80">
+            <input 
+              type="checkbox" 
+              id="reuseCenterCheckbox" 
+              class="rounded text-jamb focus:ring-jamb/20 size-4 cursor-pointer accent-[#006633]"
+            />
+            <label for="reuseCenterCheckbox" class="text-xs font-medium text-gray-700 cursor-pointer select-none">
+              Can center be reused?
+            </label>
+          </div>
+        </div>
+
+        <p id="candidateActionConfirmText" class="text-xs text-gray-500 leading-relaxed hidden">
+          Are you sure you want to perform this action?
+        </p>
+      </div>
+
+      <div class="mt-5 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeCandidateActionModal()" class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">Cancel</button>
+        <button type="button" id="candidateActionSubmitBtn" onclick="confirmCandidateAction()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition-all shadow-sm cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Feedback Notification Toast                    -->
+  <!-- ============================================== -->
+  <div id="toastNotification" class="hidden fixed top-5 right-5 z-50 flex items-center gap-2.5 bg-gray-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl transition-all duration-300">
+    <svg class="size-4 text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastMessage" class="font-medium">Action completed successfully.</span>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Live Exam Updates Widget (Movable & Collapsible)-->
+  <!-- ============================================== -->
+  <div 
+    id="liveFeedWidget" 
+    class="fixed z-40 transition-all duration-300 w-80 sm:w-88 rounded-t-2xl border border-gray-300 bg-white flex flex-col overflow-hidden opacity-0 translate-y-8 pointer-events-none"
+    style="bottom: 50px; right: 24px;"
+  >
+    <!-- Draggable Header (Inspired by LinkedIn messaging dock) -->
+    <div 
+      id="liveFeedHeader"
+      class="flex items-center justify-between px-3.5 py-2.5 bg-white border-b border-gray-100 cursor-grab active:cursor-grabbing select-none hover:bg-gray-50/80 transition-colors"
+      title="Click to expand/collapse • Drag to reposition anywhere"
+    >
+      <!-- Left: Avatar + Status + Title -->
+      <div class="flex items-center gap-2.5 min-w-0 pointer-events-none">
+        <!-- Avatar with live green indicator dot -->
+        <div class="relative shrink-0">
+          <div class="size-8 rounded-full bg-emerald-100 border border-emerald-200 text-jamb flex items-center justify-center font-bold text-xs shadow-xs">
+            <svg class="size-4 text-[#006633]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+          </div>
+          <span class="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-white animate-pulse"></span>
+        </div>
+
+        <!-- Title & Live Counter -->
+        <div class="min-w-0 flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-bold text-xs text-gray-900 tracking-tight">Live Updates</span>
+            <span id="liveFeedUnreadBadge" class="hidden px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200 animate-pulse">
+              0 new
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons -->
+      <div class="flex items-center gap-1 shrink-0">
+        <!-- Clear events button -->
+        <button 
+          type="button" 
+          id="liveFeedClearBtn"
+          onclick="clearLiveFeed(event)" 
+          class="p-1 rounded-lg text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer"
+          title="Clear feed"
+        >
+          <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 12.75a.75.75 0 110-1.5.75.75 0 010 1.5zM12 18.75a.75.75 0 110-1.5.75.75 0 010 1.5z" />
+          </svg>
+        </button>
+
+        <!-- Toggle expand/collapse chevron button -->
+        <button 
+          type="button" 
+          id="liveFeedToggleBtn"
+          onclick="toggleLiveFeed(event)" 
+          class="p-1 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+          title="Expand / Minimize"
+        >
+          <svg id="liveFeedChevronIcon" class="size-4 transition-transform duration-200 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Live Feed Body (Expanded by default) -->
+    <div id="liveFeedBody" class="flex flex-col h-80 sm:h-96 bg-white overflow-hidden">
+      <!-- Stream Status Subbar -->
+      <div class="px-3.5 py-1.5 bg-gray-100 border-b border-gray-100 flex items-center justify-between text-[11px] text-gray-500">
+        <div class="flex items-center gap-1.5 font-medium">
+          <span class="size-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+          <span>live notifications</span>
+        </div>
+        <span id="liveFeedTotalCount" class=" text-[10px] text-gray-400">0 updates</span>
+      </div>
+
+      <!-- Feed Items Scrollable Area -->
+      <div id="liveFeedList" class="flex-1 overflow-y-auto p-3 space-y-2.5 text-xs no-scrollbar">
+        <!-- Injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================== -->
+  <!-- Interactive Scripts & Table Logic              -->
+  <!-- ============================================== -->
+  <script>
+    // 1. Simulation of Page Loader
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const loader = document.getElementById('pageLoader');
+        if (loader) {
+          loader.classList.add('opacity-0', 'pointer-events-none');
+          setTimeout(() => loader.remove(), 950);
+        }
+      }, 950);
+    });
+
+    // 2. Dropdown Toggles
+    function toggleUserMenu() {
+      const menu = document.getElementById('userDropdown');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleReportsMenu() {
+      const menu = document.getElementById('reportsDropdown');
+      menu.classList.toggle('hidden');
+    }
+
+    function toggleUploadMenu() {
+      const menu = document.getElementById('uploadDropdown');
+      if (menu) menu.classList.toggle('hidden');
+    }
+
+    // Global outside click to close menus
+    document.addEventListener('click', function(event) {
+      const userBtn = document.getElementById('userMenuButton');
+      const userMenu = document.getElementById('userDropdown');
+      if (userBtn && userMenu && !userBtn.contains(event.target) && !userMenu.contains(event.target)) {
+        userMenu.classList.add('hidden');
+      }
+
+      const repBtn = document.getElementById('reportsMenuButton');
+      const repMenu = document.getElementById('reportsDropdown');
+      if (repBtn && repMenu && !repBtn.contains(event.target) && !repMenu.contains(event.target)) {
+        repMenu.classList.add('hidden');
+      }
+
+      const upBtn = document.getElementById('uploadMenuButton');
+      const upMenu = document.getElementById('uploadDropdown');
+      if (upBtn && upMenu && !upBtn.contains(event.target) && !upMenu.contains(event.target)) {
+        upMenu.classList.add('hidden');
+      }
+
+      // Close all open candidate row menus
+      if (!event.target.closest('.row-action-menu-container')) {
+        document.querySelectorAll('.row-action-dropdown').forEach(d => d.classList.add('hidden'));
+      }
+    });
+
+    // 3. Candidates Dataset
+    const candidates = [
+      {
+        id: 'c-1',
+        name: 'CHUKWUMA, Emmanuel Obinna',
+        regNumber: '202630491024AB',
+        workstation: '001',
+        online: true,
+        ip: '192.168.1.101',
+        duration: '52 mins / 120 mins',
+        logins: 1,
+        swaps: 0,
+        attempted: 28,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 8, total: 10 },
+          { name: 'Biology', attempted: 7, total: 10 },
+          { name: 'Chemistry', attempted: 7, total: 10 },
+          { name: 'Physics', attempted: 6, total: 10 }
+        ],
+        status: 'active'
+      },
+      {
+        id: 'c-2',
+        name: 'BELLO, Aisha Mohammed',
+        regNumber: '202688192031EF',
+        workstation: '002',
+        online: true,
+        ip: '192.168.1.102',
+        duration: '52 mins / 120 mins',
+        logins: 1,
+        swaps: 0,
+        attempted: 32,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 9, total: 10 },
+          { name: 'Math', attempted: 8, total: 10 },
+          { name: 'Physics', attempted: 8, total: 10 },
+          { name: 'Chemistry', attempted: 7, total: 10 }
+        ],
+        status: 'active'
+      },
+      {
+        id: 'c-3',
+        name: 'ADEKUNLE, Tunde Victor',
+        regNumber: '202611029481GH',
+        workstation: '248',
+        online: true,
+        ip: '192.168.1.248',
+        oldIp: '192.168.1.103',
+        newIp: '192.168.1.248',
+        duration: '38 mins / 120 mins',
+        logins: 2,
+        swaps: 1,
+        swapDetails: '192.168.1.103 → 192.168.1.248',
+        attempted: 14,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 5, total: 10 },
+          { name: 'Biology', attempted: 4, total: 10 },
+          { name: 'Math', attempted: 3, total: 10 },
+          { name: 'Physics', attempted: 2, total: 10 }
+        ],
+        status: 'swapped'
+      },
+      {
+        id: 'c-4',
+        name: 'OKONKWO, Chidiebere Jude',
+        regNumber: '202690018241KL',
+        workstation: '004',
+        online: true,
+        ip: '192.168.1.104',
+        duration: '52 mins / 120 mins',
+        logins: 1,
+        swaps: 0,
+        attempted: 36,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 10, total: 10 },
+          { name: 'Biology', attempted: 9, total: 10 },
+          { name: 'Chemistry', attempted: 9, total: 10 },
+          { name: 'Physics', attempted: 8, total: 10 }
+        ],
+        status: 'active'
+      },
+      {
+        id: 'c-5',
+        name: 'IBRAHIM, Fatima Zahra',
+        regNumber: '202677102934MN',
+        workstation: '005',
+        online: true,
+        ip: '192.168.1.105',
+        duration: '50 mins / 120 mins',
+        logins: 1,
+        swaps: 0,
+        attempted: 22,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 7, total: 10 },
+          { name: 'Govt', attempted: 5, total: 10 },
+          { name: 'Literature', attempted: 6, total: 10 },
+          { name: 'CRS', attempted: 4, total: 10 }
+        ],
+        status: 'active'
+      },
+      {
+        id: 'c-6',
+        name: 'DANJUMA, Musa Sani',
+        regNumber: '202644910283OP',
+        workstation: '006',
+        online: false,
+        ip: '192.168.1.106',
+        duration: '48 mins / 120 mins',
+        logins: 1,
+        swaps: 0,
+        attempted: 40,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 10, total: 10 },
+          { name: 'Math', attempted: 10, total: 10 },
+          { name: 'Economics', attempted: 10, total: 10 },
+          { name: 'Commerce', attempted: 10, total: 10 }
+        ],
+        status: 'ended'
+      },
+      {
+        id: 'c-7',
+        name: 'EZE, Blessing Ngozi',
+        regNumber: '202619203810QR',
+        workstation: '007',
+        online: true,
+        ip: '192.168.1.107',
+        duration: '46 mins / 120 mins',
+        logins: 1,
+        swaps: 0,
+        attempted: 19,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 6, total: 10 },
+          { name: 'Biology', attempted: 5, total: 10 },
+          { name: 'Chemistry', attempted: 4, total: 10 },
+          { name: 'Physics', attempted: 4, total: 10 }
+        ],
+        status: 'active'
+      },
+      {
+        id: 'c-8',
+        name: 'YUSUF, Kabir Abubakar',
+        regNumber: '202650192837ST',
+        workstation: '008',
+        online: true,
+        ip: '192.168.1.108',
+        duration: '12 mins / 120 mins',
+        logins: 1,
+        swaps: 0,
+        attempted: 5,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 3, total: 10 },
+          { name: 'Math', attempted: 1, total: 10 },
+          { name: 'Physics', attempted: 1, total: 10 },
+          { name: 'Chemistry', attempted: 0, total: 10 }
+        ],
+        status: 'active'
+      },
+      {
+        id: 'c-9',
+        name: 'OGUNLEYE, Damilola Esther',
+        regNumber: '202681029384UV',
+        workstation: '009',
+        online: true,
+        ip: '192.168.1.109',
+        duration: '52 mins / 120 mins',
+        logins: 1,
+        swaps: 0,
+        attempted: 30,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 8, total: 10 },
+          { name: 'Biology', attempted: 8, total: 10 },
+          { name: 'Chemistry', attempted: 7, total: 10 },
+          { name: 'Math', attempted: 7, total: 10 }
+        ],
+        status: 'active'
+      },
+      {
+        id: 'c-10',
+        name: 'NWOSU, Kelechi Patrick',
+        regNumber: '202639102948WX',
+        workstation: '010',
+        online: false,
+        ip: '192.168.1.110',
+        duration: '0 mins / 120 mins',
+        logins: 0,
+        swaps: 0,
+        attempted: 0,
+        total: 40,
+        subjects: [
+          { name: 'English', attempted: 0, total: 10 },
+          { name: 'Biology', attempted: 0, total: 10 },
+          { name: 'Chemistry', attempted: 0, total: 10 },
+          { name: 'Physics', attempted: 0, total: 10 }
+        ],
+        status: 'rescheduled'
+      }
+    ];
+
+    let selectedCandidateIds = new Set();
+
+    // Render Candidate Rows
+    function renderCandidatesTable(items) {
+      const tbody = document.getElementById('candidatesTableBody');
+      if (!tbody) return;
+
+      if (items.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="8" class="py-10 text-center text-gray-400">
+              No candidates found matching filter criteria.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = items.map((c, i) => {
+        const isChecked = selectedCandidateIds.has(c.id);
+        const percent = Math.round((c.attempted / c.total) * 100);
+
+        return `
+          <tr class="hover:bg-gray-50/70 transition-colors ${isChecked ? 'bg-emerald-50/30' : ''}">
+            <!-- Checkbox -->
+            <td class="py-3.5 px-4 text-center">
+              <input 
+                type="checkbox" 
+                value="${c.id}" 
+                ${isChecked ? 'checked' : ''} 
+                onchange="onCandidateRowCheck('${c.id}', this)"
+                class="candidate-row-checkbox rounded text-jamb focus:ring-jamb/20 size-4 cursor-pointer accent-[#006633]"
+              />
+            </td>
+
+            <!-- Name & ID -->
+            <td class="py-3.5 px-4">
+              <div class="font-bold text-gray-900 text-xs">${c.name}</div>
+              <div class="flex items-center gap-2 text-[11px] text-gray-400 mt-0.5">
+                <span class=" text-gray-500">${c.regNumber}</span>
+                <span>•</span>
+                <span class="font-semibold text-gray-600">${c.workstation}</span>
+              </div>
+               <div class="flex gap-1 items-center mt-3 max-w-[350px] flex-wrap ${ i === 0 || i == 1 ? 'block' : 'hidden' }">
+                    <!-- Dynamic Status Badge -->
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200/80">
+                    Started
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-sky-50 text-sky-800 border border-sky-200/80">
+                    rescheduled
+                    </span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-red-50 text-red-800 border border-red-200/80 ${ i === 1 ? 'block' : 'hidden' }">
+                    malpractice
+                    </span>
+              </div>
+            </td>
+
+            <!-- Status (Connection) -->
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              ${c.online 
+                ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="relative flex size-2">
+                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span class="relative inline-flex rounded-full size-2 bg-emerald-500"></span>
+                    </span>
+                    Online
+                  </span>`
+                : `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-500 border border-gray-200">
+                    <span class="inline-flex rounded-full size-2 bg-gray-400"></span>
+                    Offline
+                  </span>`
+              }
+            </td>
+
+            <!-- Duration -->
+            <td class="py-3.5 px-4 text-gray-700 whitespace-nowrap font-medium text-xs">
+              ${c.duration}
+            </td>
+
+            <!-- Logins -->
+            <td class="py-3.5 px-4 text-gray-700 whitespace-nowrap text-xs">
+              <span class="inline-flex items-center px-2 py-0.5 rounded font-semibold text-[11px] ${c.logins > 1 ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-gray-100 text-gray-700'}">
+                ${c.logins} ${c.logins === 1 ? 'login' : 'logins'}
+              </span>
+            </td>
+
+            <!-- IP released / Computer Swaps -->
+            <td class="py-3.5 px-4 whitespace-nowrap text-xs">
+              ${c.swaps > 0 
+                ? `<div class="inline-flex items-center gap-1.5  text-[11px] bg-indigo-50 border border-indigo-200 text-indigo-800 px-2 py-1 rounded-lg shadow-xs" title="Workstation Swapped: ${c.oldIp} to ${c.newIp}">
+                    <span class="text-gray-500">${c.oldIp}</span>
+                    <svg class="size-3 text-indigo-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                    </svg>
+                    <span class="font-bold text-indigo-900">${c.newIp}</span>
+                  </div>`
+                : `<span class=" text-gray-500 text-xs">${c.ip || '—'}</span>`
+              }
+            </td>
+
+            <!-- Attempted with Subject Breakdown -->
+            <td class="py-3.5 px-4">
+              <div class="space-y-1.5 min-w-[200px] hidden">
+                <div class="flex items-center gap-2">
+                  <div class="w-20 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="h-full bg-jamb transition-all duration-300" style="width: ${percent}%; background-color: #006633;"></div>
+                  </div>
+                  <span class="font-bold text-gray-800 text-xs">${c.attempted} of ${c.total}</span>
+                </div>
+                ${c.subjects && c.subjects.length > 0 ? `
+                  <div class="flex items-center gap-1 flex-wrap">
+                    ${c.subjects.map(s => `
+                      <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[10px] font-medium bg-gray-50 text-gray-700 border border-gray-200">
+                        <span class="text-gray-500">${s.name}:</span>
+                        <span class="font-semibold text-gray-900">${s.attempted}/${s.total}</span>
+                      </span>
+                    `).join('')}
+                  </div>
+                ` : ''}
+              </div>
+                            <div class="space-y-2 min-w-[220px] max-w-[300px]">
+                <!-- Overall Progress Summary -->
+
+
+                <!-- Per-Subject Progress Breakdown -->
+                <div class="space-y-1.5 pt-1.5 border-t border-gray-100">
+                  <div class="w-28">
+                    <div class="flex items-center justify-between text-[11px] mb-0.5">
+                      <span class="font-medium text-gray-700 truncate pr-1" [title]="subj.name">
+                        English
+                      </span>
+                      <span class="text-[10px] font-medium text-gray-600 whitespace-nowrap">
+                        <span class="font-semibold text-gray-900">15</span>/40
+                      </span>
+                    </div>
+                    <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-600 transition-all duration-300 rounded-full"
+                        style="width:15px"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-1.5 pt-1.5 border-t border-gray-100">
+                  <div class="w-28">
+                    <div class="flex items-center justify-between text-[11px] mb-0.5">
+                      <span class="font-medium text-gray-700 truncate pr-1" [title]="subj.name">
+                        Biology
+                      </span>
+                      <span class="text-[10px] font-medium text-gray-600 whitespace-nowrap">
+                        <span class="font-semibold text-gray-900">30</span>/40
+                      </span>
+                    </div>
+                    <div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden">
+                      <div class="h-full bg-emerald-600 transition-all duration-300 rounded-full"
+                        style="width:30px"></div>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </td>
+
+            <!-- Ellipsis Actions Dropdown -->
+            <td class="py-3.5 px-5 text-right whitespace-nowrap">
+              <div class="relative inline-block text-left row-action-menu-container">
+                <button 
+                  type="button" 
+                  onclick="toggleRowActionMenu('${c.id}', event)"
+                  class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors cursor-pointer"
+                  aria-label="Actions"
+                >
+                  <svg class="size-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z" />
+                  </svg>
+                </button>
+
+                <!-- Row Dropdown Menu -->
+                <div 
+                  id="rowMenu-${c.id}"
+                  class="row-action-dropdown hidden absolute right-0 mt-1 w-48 rounded-xl bg-white border border-gray-200 shadow-xl py-1 z-40 text-xs text-left"
+                >
+                  <!-- Option 1: Report Malpractice -->
+                  <button 
+                    type="button" 
+                    onclick="openCandidateAction('malpractice', '${c.id}')"
+                    class="w-full flex items-center gap-2 px-3.5 py-2 text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer font-medium"
+                  >
+                    <svg class="size-3.5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
+                    </svg>
+                    <span>Report malpractice</span>
+                  </button>
+
+                  <!-- Option 2: Reschedule -->
+                  <button 
+                    type="button" 
+                    onclick="openCandidateAction('reschedule', '${c.id}')"
+                    class="w-full flex items-center gap-2 px-3.5 py-2 text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+                  >
+                    <svg class="size-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>Reschedule</span>
+                  </button>
+
+                  <!-- Option 3: Release IP -->
+                  <button 
+                    type="button" 
+                    onclick="openCandidateAction('release_ip', '${c.id}')"
+                    class="w-full flex items-center gap-2 px-3.5 py-2 text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+                  >
+                    <svg class="size-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+                    </svg>
+                    <span>Release IP</span>
+                  </button>
+
+                  <!-- Option 4: Allow Relogin -->
+                  <button 
+                    type="button" 
+                    onclick="openCandidateAction('allow_relogin', '${c.id}')"
+                    class="w-full flex items-center gap-2 px-3.5 py-2 text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer"
+                  >
+                    <svg class="size-3.5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+                    </svg>
+                    <span>Allow relogin</span>
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Toggle single row dropdown
+    function toggleRowActionMenu(candidateId, event) {
+      event.stopPropagation();
+      const menu = document.getElementById(`rowMenu-${candidateId}`);
+      const isHidden = menu.classList.contains('hidden');
+      
+      // Close all others first
+      document.querySelectorAll('.row-action-dropdown').forEach(d => d.classList.add('hidden'));
+
+      if (isHidden) {
+        menu.classList.remove('hidden');
+      }
+    }
+
+    // Filter table by search and status
+    function filterCandidatesTable() {
+      const search = (document.getElementById('candidateSearchInput')?.value || '').toLowerCase();
+      const status = document.getElementById('candidateStatusFilter')?.value || 'all';
+
+      const filtered = candidates.filter(c => {
+        const matchesSearch = !search || 
+          c.name.toLowerCase().includes(search) || 
+          c.regNumber.toLowerCase().includes(search) || 
+          c.workstation.toLowerCase().includes(search);
+
+        const matchesStatus = (status === 'all') || (c.status === status);
+        return matchesSearch && matchesStatus;
+      });
+
+      renderCandidatesTable(filtered);
+    }
+
+    // Checkbox and Bulk Actions Logic
+    function onCandidateRowCheck(id, checkbox) {
+      if (checkbox.checked) {
+        selectedCandidateIds.add(id);
+      } else {
+        selectedCandidateIds.delete(id);
+      }
+      updateBulkToolbar();
+    }
+
+    function toggleSelectAllCandidates(masterCheckbox) {
+      const checkAll = masterCheckbox.checked;
+      candidates.forEach(c => {
+        if (checkAll) selectedCandidateIds.add(c.id);
+        else selectedCandidateIds.delete(c.id);
+      });
+      filterCandidatesTable();
+      updateBulkToolbar();
+    }
+
+    function clearAllSelections() {
+      selectedCandidateIds.clear();
+      const selectAll = document.getElementById('selectAllCheckbox');
+      if (selectAll) selectAll.checked = false;
+      filterCandidatesTable();
+      updateBulkToolbar();
+    }
+
+    function updateBulkToolbar() {
+      const toolbar = document.getElementById('bulkActionsToolbar');
+      const countText = document.getElementById('selectedCountText');
+      const count = selectedCandidateIds.size;
+
+      if (count > 0) {
+        toolbar.classList.remove('hidden');
+        countText.textContent = `${count} ${count === 1 ? 'candidate' : 'candidates'} selected`;
+      } else {
+        toolbar.classList.add('hidden');
+      }
+    }
+
+    // 4. Candidate Actions (Single & Bulk)
+    let currentCandidateAction = null; // 'malpractice' | 'reschedule' | 'release_ip'
+    let targetCandidateIds = [];
+
+    function openCandidateAction(actionType, candidateId) {
+      // Close row dropdown
+      document.querySelectorAll('.row-action-dropdown').forEach(d => d.classList.add('hidden'));
+
+      currentCandidateAction = actionType;
+      targetCandidateIds = [candidateId];
+
+      const c = candidates.find(item => item.id === candidateId);
+      const targetName = c ? `${c.name} (${c.workstation})` : 'Selected Candidate';
+
+      setupAndOpenCandidateActionModal(actionType, targetName);
+    }
+
+    function triggerBulkAction(actionType) {
+      if (selectedCandidateIds.size === 0) return;
+      currentCandidateAction = actionType;
+      targetCandidateIds = Array.from(selectedCandidateIds);
+
+      const targetLabel = `${selectedCandidateIds.size} Selected Candidates`;
+      setupAndOpenCandidateActionModal(actionType, targetLabel);
+    }
+
+    function setupAndOpenCandidateActionModal(actionType, targetLabel) {
+      const modal = document.getElementById('candidateActionModal');
+      const title = document.getElementById('candidateActionModalTitle');
+      const targetText = document.getElementById('candidateActionTargetText');
+      const malpracticeFields = document.getElementById('malpracticeFields');
+      const rescheduleFields = document.getElementById('rescheduleFields');
+      const confirmText = document.getElementById('candidateActionConfirmText');
+      const submitBtn = document.getElementById('candidateActionSubmitBtn');
+
+      targetText.textContent = targetLabel;
+
+      if (actionType === 'malpractice') {
+        title.textContent = 'Report Examination Malpractice';
+        malpracticeFields.classList.remove('hidden');
+        if (rescheduleFields) rescheduleFields.classList.add('hidden');
+        confirmText.classList.add('hidden');
+        submitBtn.textContent = 'File Malpractice Docket';
+        submitBtn.className = 'px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      } else if (actionType === 'reschedule') {
+        title.textContent = 'Reschedule Candidate Session';
+        malpracticeFields.classList.add('hidden');
+        if (rescheduleFields) rescheduleFields.classList.remove('hidden');
+        const reuseChk = document.getElementById('reuseCenterCheckbox');
+        if (reuseChk) reuseChk.checked = false;
+        confirmText.classList.remove('hidden');
+        confirmText.textContent = `Are you sure you want to reschedule ${targetLabel}? This cannot be undone.`;
+        submitBtn.textContent = 'Confirm Reschedule';
+        submitBtn.className = 'px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      } else if (actionType === 'release_ip') {
+        title.textContent = 'Release Workstation IP Binding';
+        malpracticeFields.classList.add('hidden');
+        if (rescheduleFields) rescheduleFields.classList.add('hidden');
+        confirmText.classList.remove('hidden');
+        confirmText.textContent = `Release IP address and security lease for ${targetLabel}?`;
+        submitBtn.textContent = 'Release IP';
+        submitBtn.className = 'px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      } else if (actionType === 'allow_relogin') {
+        title.textContent = 'Allow Candidate Re-login';
+        malpracticeFields.classList.add('hidden');
+        if (rescheduleFields) rescheduleFields.classList.add('hidden');
+        confirmText.classList.remove('hidden');
+        confirmText.textContent = `Authorize re-login permission for ${targetLabel}? The candidate can re-authenticate at their assigned workstation.`;
+        submitBtn.textContent = 'Authorize Re-login';
+        submitBtn.className = 'px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function closeCandidateActionModal() {
+      const modal = document.getElementById('candidateActionModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmCandidateAction() {
+      const action = currentCandidateAction;
+      const count = targetCandidateIds.length;
+      const reuseChk = document.getElementById('reuseCenterCheckbox');
+      const wasReused = (reuseChk && reuseChk.checked);
+      closeCandidateActionModal();
+
+      if (action === 'malpractice') {
+        showFeedback(`Malpractice incident docket registered for ${count} ${count === 1 ? 'candidate' : 'candidates'}.`);
+      } else if (action === 'reschedule') {
+        // Update rescheduled count badge
+        const statRescheduled = document.getElementById('statRescheduledCount');
+        if (statRescheduled) {
+          const current = parseInt(statRescheduled.textContent) || 0;
+          statRescheduled.textContent = current + count;
+        }
+        const reuseNote = wasReused ? ' (Center designated for reuse)' : '';
+        showFeedback(`Successfully rescheduled ${count} ${count === 1 ? 'candidate' : 'candidates'}.${reuseNote}`);
+      } else if (action === 'release_ip') {
+        showFeedback(`Workstation IP address lease released successfully for ${count} ${count === 1 ? 'candidate' : 'candidates'}.`);
+      } else if (action === 'allow_relogin') {
+        showFeedback(`Re-login authorization granted for ${count} ${count === 1 ? 'candidate' : 'candidates'}.`);
+      }
+
+      clearAllSelections();
+    }
+
+    // Toggle Password Visibility
+    function togglePasswordVisibility(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (!input) return;
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      const showIcon = btn.querySelector('.eye-icon-show');
+      const hideIcon = btn.querySelector('.eye-icon-hide');
+      if (showIcon && hideIcon) {
+        if (isPass) {
+          showIcon.classList.add('hidden');
+          hideIcon.classList.remove('hidden');
+        } else {
+          showIcon.classList.remove('hidden');
+          hideIcon.classList.add('hidden');
+        }
+      }
+    }
+
+    // 5. Activate Exam, Start Exam, End Exam & Upload Flow
+    let pendingConfirmAction = null; // 'activate' | 'start' | 'end' | 'upload_exam' | 'upload_analytics'
+
+    function openActivateModal() {
+      pendingConfirmAction = 'activate';
+      const iconBox = document.getElementById('confirmModalIconContainer');
+      const icon = document.getElementById('confirmModalIcon');
+      const btn = document.getElementById('confirmProceedBtn');
+      const passInput = document.getElementById('confirmPassword');
+
+      iconBox.className = 'size-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-jamb shrink-0';
+      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />';
+      document.getElementById('confirmModalTitle').textContent = 'Activate Examination';
+      document.getElementById('confirmModalDesc').textContent = 'Are you sure you want to activate this examination?';
+      if (passInput) passInput.value = '';
+      btn.textContent = 'Proceed & Activate';
+      btn.className = 'px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function openStartModal() {
+      pendingConfirmAction = 'start';
+      const iconBox = document.getElementById('confirmModalIconContainer');
+      const icon = document.getElementById('confirmModalIcon');
+      const btn = document.getElementById('confirmProceedBtn');
+      const passInput = document.getElementById('confirmPassword');
+
+      iconBox.className = 'size-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-jamb shrink-0';
+      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />';
+      document.getElementById('confirmModalTitle').textContent = 'Start Examination';
+      document.getElementById('confirmModalDesc').textContent = 'Are you sure you want to start this examination?';
+      if (passInput) passInput.value = '';
+      btn.textContent = 'Proceed & Start Exam';
+      btn.className = 'px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function openEndModal() {
+      pendingConfirmAction = 'end';
+      const iconBox = document.getElementById('confirmModalIconContainer');
+      const icon = document.getElementById('confirmModalIcon');
+      const btn = document.getElementById('confirmProceedBtn');
+      const passInput = document.getElementById('confirmPassword');
+
+      iconBox.className = 'size-10 rounded-xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 shrink-0';
+      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M5.25 7.5A2.25 2.25 0 017.5 5.25h9a2.25 2.25 0 012.25 2.25v9a2.25 2.25 0 01-2.25 2.25h-9a2.25 2.25 0 01-2.25-2.25v-9z" />';
+      document.getElementById('confirmModalTitle').textContent = 'End Examination';
+      document.getElementById('confirmModalDesc').textContent = 'Are you sure you want to end this examination?';
+      if (passInput) passInput.value = '';
+      btn.textContent = 'Proceed & End Exam';
+      btn.className = 'px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function openUploadExamModal() {
+      const uploadMenu = document.getElementById('uploadDropdown');
+      if (uploadMenu) uploadMenu.classList.add('hidden');
+
+      pendingConfirmAction = 'upload_exam';
+      const iconBox = document.getElementById('confirmModalIconContainer');
+      const icon = document.getElementById('confirmModalIcon');
+      const btn = document.getElementById('confirmProceedBtn');
+      const passInput = document.getElementById('confirmPassword');
+
+      iconBox.className = 'size-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-jamb shrink-0';
+      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />';
+      document.getElementById('confirmModalTitle').textContent = 'Upload Examination';
+      document.getElementById('confirmModalDesc').textContent = 'Are you sure you want to upload this examination?';
+      if (passInput) passInput.value = '';
+      btn.textContent = 'Proceed & Upload';
+      btn.className = 'px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function openUploadAnalyticsModal() {
+      const uploadMenu = document.getElementById('uploadDropdown');
+      if (uploadMenu) uploadMenu.classList.add('hidden');
+
+      pendingConfirmAction = 'upload_analytics';
+      const iconBox = document.getElementById('confirmModalIconContainer');
+      const icon = document.getElementById('confirmModalIcon');
+      const btn = document.getElementById('confirmProceedBtn');
+      const passInput = document.getElementById('confirmPassword');
+
+      iconBox.className = 'size-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-700 shrink-0';
+      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />';
+      document.getElementById('confirmModalTitle').textContent = 'Upload Analytics Data';
+      document.getElementById('confirmModalDesc').textContent = 'Are you sure you want to upload analytics data?';
+      if (passInput) passInput.value = '';
+      btn.textContent = 'Proceed & Upload';
+      btn.className = 'px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all shadow-sm cursor-pointer';
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirmModal');
+      if (modal) modal.classList.add('hidden');
+      const passInput = document.getElementById('confirmPassword');
+      if (passInput) passInput.value = '';
+      pendingConfirmAction = null;
+    }
+
+    function onConfirmProceed() {
+      const action = pendingConfirmAction;
+      closeConfirmModal();
+
+      const mainBadge = document.getElementById('examMainStatusBadge');
+      const flowBtn = document.getElementById('examFlowBtn');
+      const flowBtnText = document.getElementById('examFlowBtnText');
+
+      if (action === 'activate') {
+        // Update badge
+        if (mainBadge) {
+          mainBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-sky-50 text-sky-800 border border-sky-200/80';
+          mainBadge.textContent = 'Activated';
+        }
+
+        // Update button
+        if (flowBtn) {
+          flowBtn.onclick = openStartModal;
+          if (flowBtnText) {
+            flowBtnText.textContent = 'Start exam';
+          } else {
+            flowBtn.innerHTML = `
+              <svg class="size-4 text-jamb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" />
+              </svg>
+              <span id="examFlowBtnText">Start exam</span>
+            `;
+          }
+        }
+
+        showFeedback('Examination activated successfully. Workstations ready for check-in.');
+      } else if (action === 'start') {
+        // Update badge
+        if (mainBadge) {
+          mainBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200/80';
+          mainBadge.innerHTML = '<span class="size-1.5 rounded-full bg-emerald-500 animate-pulse"></span><span>In progress</span>';
+        }
+
+        // Update button to red End Exam button
+        if (flowBtn) {
+          flowBtn.className = 'px-4 py-2 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-all flex items-center gap-2 shadow-sm cursor-pointer';
+          flowBtn.onclick = openEndModal;
+          flowBtn.innerHTML = `
+            <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 7.5A2.25 2.25 0 017.5 5.25h9a2.25 2.25 0 012.25 2.25v9a2.25 2.25 0 01-2.25 2.25h-9a2.25 2.25 0 01-2.25-2.25v-9z" />
+            </svg>
+            <span id="examFlowBtnText">End exam</span>
+          `;
+        }
+
+        showFeedback('Examination started successfully. Candidate timers are now running.');
+      } else if (action === 'end') {
+        // Update badge
+        if (mainBadge) {
+          mainBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-gray-100 text-gray-700 border border-gray-200';
+          mainBadge.textContent = 'Completed';
+        }
+
+        // Update button to completed state
+        if (flowBtn) {
+          flowBtn.className = 'px-3.5 py-2 text-xs font-semibold rounded-xl bg-white/10 text-emerald-200 border border-white/15 flex items-center gap-2 cursor-default';
+          flowBtn.onclick = null;
+          flowBtn.innerHTML = `
+            <svg class="size-4 text-emerald-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="examFlowBtnText">Exam Completed</span>
+          `;
+        }
+
+        showFeedback('Examination ended successfully. Candidate submissions locked.');
+      } else if (action === 'upload_exam') {
+        showFeedback('Examination uploaded successfully.');
+      } else if (action === 'upload_analytics') {
+        showFeedback('Analytics data uploaded successfully.');
+      }
+    }
+
+    // 5b. Force Reschedule Mode & Modal Flow (for Not Started Exam)
+    function initExamModeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('exam') === 'reschedule') {
+        document.title = 'UTME 2026: Physical & Engineering Sciences — JAMB Exam Server';
+
+        const heroTitle = document.getElementById('examHeroTitle');
+        if (heroTitle) heroTitle.textContent = 'UTME 2026: Physical & Engineering Sciences';
+
+        const heroSchedule = document.getElementById('examHeroSchedule');
+        if (heroSchedule) heroSchedule.textContent = 'Scheduled: Today, 09:00 AM (120 mins)';
+
+        const mainBadge = document.getElementById('examMainStatusBadge');
+        if (mainBadge) {
+          mainBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-amber-50 text-amber-800 border border-amber-200/80';
+          mainBadge.textContent = 'Not started';
+        }
+
+        const flowBtn = document.getElementById('examFlowBtn');
+        if (flowBtn) {
+          flowBtn.className = 'px-4 py-2 text-xs font-semibold rounded-xl bg-blue-600 hover:bg-blue-700 text-white transition-all flex items-center gap-2 shadow-sm cursor-pointer';
+          flowBtn.onclick = openForceRescheduleModal;
+          flowBtn.innerHTML = `
+            <svg class="size-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span id="examFlowBtnText">Force reschedule</span>
+          `;
+        }
+      }
+    }
+
+    function openForceRescheduleModal() {
+      const form = document.getElementById('forceRescheduleForm');
+      if (form) form.reset();
+      const modal = document.getElementById('forceRescheduleModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeForceRescheduleModal() {
+      const modal = document.getElementById('forceRescheduleModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitForceReschedule(event) {
+      event.preventDefault();
+      const reuseChk = document.getElementById('forceRescheduleReuseCenterCheckbox');
+      const wasReused = (reuseChk && reuseChk.checked);
+      closeForceRescheduleModal();
+
+      const mainBadge = document.getElementById('examMainStatusBadge');
+      if (mainBadge) {
+        mainBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-blue-50 text-blue-800 border border-blue-200/80';
+        mainBadge.textContent = 'Rescheduled';
+      }
+
+      const flowBtn = document.getElementById('examFlowBtn');
+      if (flowBtn) {
+        flowBtn.className = 'px-3.5 py-2 text-xs font-semibold rounded-xl bg-white/10 text-blue-200 border border-white/15 flex items-center gap-2 cursor-default';
+        flowBtn.onclick = null;
+        flowBtn.innerHTML = `
+          <svg class="size-4 text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="examFlowBtnText">Exam Rescheduled</span>
+        `;
+      }
+
+      const reuseNote = wasReused ? ' (Center designated for reuse)' : '';
+      showFeedback(`Examination force rescheduled successfully.${reuseNote}`);
+    }
+
+    initExamModeFromUrl();
+
+    // 6. Log Technical Report & Issue Modals
+    function openLogReportModal() {
+      document.getElementById('reportsDropdown').classList.add('hidden');
+      document.getElementById('logReportModal').classList.remove('hidden');
+    }
+
+    function closeLogReportModal() {
+      document.getElementById('logReportModal').classList.add('hidden');
+    }
+
+    function submitTechnicalReport(e) {
+      e.preventDefault();
+      closeLogReportModal();
+      const form = document.getElementById('technicalReportForm');
+      if (form) form.reset();
+      showFeedback('Technical report submitted successfully.');
+    }
+
+    function openLogIssueModal() {
+      document.getElementById('reportsDropdown').classList.add('hidden');
+      document.getElementById('logIssueModal').classList.remove('hidden');
+    }
+
+    function closeLogIssueModal() {
+      document.getElementById('logIssueModal').classList.add('hidden');
+    }
+
+    function submitTechnicalIssue(e) {
+      e.preventDefault();
+      closeLogIssueModal();
+      const form = document.getElementById('technicalIssueForm');
+      if (form) form.reset();
+      showFeedback('Technical incident logged successfully.');
+    }
+
+    // 7. Toast Feedback Helper
+    function showFeedback(message) {
+      const toast = document.getElementById('toastNotification');
+      const toastMsg = document.getElementById('toastMessage');
+      if (toast && toastMsg) {
+        toastMsg.textContent = message;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3500);
+      }
+    }
+
+    // Keyboard Escape handler
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeConfirmModal();
+        closeForceRescheduleModal();
+        closeCandidateActionModal();
+        closeLogReportModal();
+        closeLogIssueModal();
+      }
+    });
+
+    // Initial render
+    renderCandidatesTable(candidates);
+
+    // ==============================================
+    // 8. Live Updates Notification Stream & Draggable Widget
+    // ==============================================
+    let isLiveFeedExpanded = true;
+    let unreadFeedCount = 0;
+    let totalFeedCount = 0;
+    let liveFeedStreamInterval = null;
+
+    const mockLiveEvents = [
+      {
+        badge: 'LOGIN',
+        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />',
+        title: 'Candidate Logged In',
+        candidate: 'BELLO, Aisha Mohammed • WS-002',
+        details: 'Biometric optical validation passed (99.2% match)'
+      },
+      {
+        badge: 'RE-LOGIN',
+        badgeColor: 'bg-amber-50 text-amber-700 border-amber-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />',
+        title: 'Candidte Re-logged',
+        candidate: 'ADEKUNLE, Tunde Victor • WS-248',
+        details: 'Swapped from WS-003. Session progress preserved (14/40)'
+      },
+      {
+        badge: 'SUBMITTED',
+        badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />',
+        title: 'Exam Submitted',
+        candidate: 'DANJUMA, Musa Sani • WS-006',
+        details: 'All 40 questions completed. Answer package encrypted.'
+      },
+      {
+        badge: 'BVM VERIFY',
+        badgeColor: 'bg-teal-50 text-teal-700 border-teal-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M7.864 4.243A7.5 7.5 0 0119.5 10.5c0 2.92-.556 5.709-1.568 8.268M5.742 6.364A7.465 7.465 0 004.5 10.5a7.464 7.464 0 01-1.15 3.993m1.989 3.559A11.209 11.209 0 008.25 10.5a3.75 3.75 0 117.5 0c0 .527-.021 1.049-.064 1.565M12 10.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm0 0v5.25m0 0a3 3 0 003 3h.375" />',
+        title: 'Biometric Verification',
+        candidate: 'EZE, Blessing Ngozi • WS-007',
+        details: 'Right index thumbprint verified by Invigilator station'
+      },
+      {
+        badge: 'LOGIN',
+        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />',
+        title: 'Candidate Logged In',
+        candidate: 'CHUKWUMA, Emmanuel Obinna • WS-001',
+        details: 'Question bundle decompressed and timer initialized'
+      },
+      {
+        badge: 'PROGRESS',
+        badgeColor: 'bg-sky-50 text-sky-700 border-sky-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5m.75-9l3-3 2.25 2.25L15 7.5" />',
+        title: 'Milestone: 30 Questions Answered',
+        candidate: 'OKONKWO, Chidiebere Jude • WS-004',
+        details: 'Progress bar updated (75% attempted • 68 mins remaining)'
+      },
+      {
+        badge: 'SUBMITTED',
+        badgeColor: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />',
+        title: 'Exam Finalized & Submitted',
+        candidate: 'IBRAHIM, Fatima Zahra • WS-005',
+        details: 'Exam ended early. Station terminal session locked.'
+      },
+      {
+        badge: 'NETWORK',
+        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M8.288 15.038a5.25 5.25 0 017.424 0M5.106 11.856c3.807-3.808 9.98-3.808 13.788 0M1.924 8.674c5.565-5.565 14.587-5.565 20.152 0M12.53 18.22l-.53.53-.53-.53a.75.75 0 011.06 0z" />',
+        title: 'Workstation Heartbeat Synced',
+        candidate: 'LAN Pod 3 • WS-055 to WS-068',
+        details: 'All 14 node heartbeats synced with central local server'
+      },
+      {
+        badge: 'LOGIN',
+        badgeColor: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />',
+        title: 'Candidate Logged In',
+        candidate: 'YUSUF, Kabir Abubakar • WS-008',
+        details: 'Biometric pass confirmed. Initial questions unlocked.'
+      }
+    ];
+
+    let liveEventStreamIndex = 0;
+
+    // Simulation: Starts 5 seconds after page load
+    setTimeout(() => {
+      showLiveFeedWidget();
+    }, 5000);
+
+    function showLiveFeedWidget() {
+      const widget = document.getElementById('liveFeedWidget');
+      const body = document.getElementById('liveFeedBody');
+      const chevron = document.getElementById('liveFeedChevronIcon');
+      if (!widget) return;
+
+      // Keep expanded by default
+      isLiveFeedExpanded = true;
+      if (body) body.classList.remove('hidden');
+      if (chevron) chevron.classList.add('rotate-180');
+
+      // Reveal widget at bottom right
+      widget.classList.remove('opacity-0', 'translate-y-8', 'pointer-events-none');
+      widget.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+
+      // Add first event immediately
+      addLiveFeedEvent(mockLiveEvents[liveEventStreamIndex++ % mockLiveEvents.length]);
+
+      // Stream recurring events every 4.5 seconds
+      liveFeedStreamInterval = setInterval(() => {
+        addLiveFeedEvent(mockLiveEvents[liveEventStreamIndex++ % mockLiveEvents.length]);
+      }, 4500);
+    }
+
+    function addLiveFeedEvent(evt) {
+      totalFeedCount++;
+      const list = document.getElementById('liveFeedList');
+      const totalLabel = document.getElementById('liveFeedTotalCount');
+      const unreadBadge = document.getElementById('liveFeedUnreadBadge');
+      const subtext = document.getElementById('liveFeedSubtext');
+
+      if (totalLabel) totalLabel.textContent = `${totalFeedCount} updates`;
+
+      const card = document.createElement('div');
+      card.className = 'p-2.5 rounded-xl bg-gray-50/90 hover:bg-emerald-50/30 border border-gray-100 transition-all flex items-start gap-2.5 animate-feed-in';
+      card.innerHTML = `
+        <div class="size-7 rounded-lg ${evt.badgeColor} border flex items-center justify-center shrink-0 mt-0.5">
+          <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            ${evt.icon}
+          </svg>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-1">
+            <span class="font-bold text-gray-900 text-[11px] truncate">${evt.title}</span>
+            <span class="text-[10px] text-gray-400 shrink-0 font-medium ">Just now</span>
+          </div>
+          <p class="text-[11px] font-semibold text-gray-700 truncate mt-0.5">${evt.candidate}</p>
+          <p class="text-[10px] text-gray-500 leading-tight mt-0.5">${evt.details}</p>
+        </div>
+      `;
+
+      if (list) {
+        list.insertBefore(card, list.firstChild);
+      }
+
+      if (isLiveFeedExpanded) {
+        // While expanded, auto-scroll to the top to see the new event
+        if (list) list.scrollTop = 0;
+      } else {
+        // When collapsed, DO NOT auto-expand. Update unread counter & header preview
+        unreadFeedCount++;
+        if (unreadBadge) {
+          unreadBadge.textContent = `${unreadFeedCount} new`;
+          unreadBadge.classList.remove('hidden');
+        }
+        if (subtext) {
+          subtext.textContent = `${evt.candidate.split('•')[0].trim()} - ${evt.title}`;
+        }
+      }
+    }
+
+    function toggleLiveFeed(e) {
+      if (e) e.stopPropagation();
+      isLiveFeedExpanded = !isLiveFeedExpanded;
+
+      const widget = document.getElementById('liveFeedWidget');
+      const body = document.getElementById('liveFeedBody');
+      const chevron = document.getElementById('liveFeedChevronIcon');
+      const unreadBadge = document.getElementById('liveFeedUnreadBadge');
+      const subtext = document.getElementById('liveFeedSubtext');
+
+      if (isLiveFeedExpanded) {
+        body.classList.remove('hidden');
+        chevron.classList.add('rotate-180');
+        unreadFeedCount = 0;
+        if (unreadBadge) unreadBadge.classList.add('hidden');
+        if (subtext) subtext.textContent = 'CBT-LAG-014 • Real-time telemetry';
+
+        // Keep inside viewport if expanding near the bottom
+        setTimeout(() => {
+          const rect = widget.getBoundingClientRect();
+          if (rect.bottom > window.innerHeight) {
+            const overflow = rect.bottom - window.innerHeight + 12;
+            const currentTop = parseFloat(widget.style.top) || rect.top;
+            widget.style.top = `${Math.max(10, currentTop - overflow)}px`;
+          }
+        }, 50);
+      } else {
+        body.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+      }
+    }
+
+    function clearLiveFeed(e) {
+      if (e) e.stopPropagation();
+      const list = document.getElementById('liveFeedList');
+      if (list) {
+        list.innerHTML = `
+          <div class="py-10 text-center text-gray-400 text-xs flex flex-col items-center justify-center gap-1.5">
+            <svg class="size-6 text-gray-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
+            </svg>
+            <span>Live event feed cleared. New updates will stream in...</span>
+          </div>
+        `;
+      }
+      unreadFeedCount = 0;
+      const unreadBadge = document.getElementById('liveFeedUnreadBadge');
+      if (unreadBadge) unreadBadge.classList.add('hidden');
+      showFeedback('Live feed history cleared.');
+    }
+
+    // Draggable Functionality across the screen
+    function initLiveFeedDragging() {
+      const widget = document.getElementById('liveFeedWidget');
+      const header = document.getElementById('liveFeedHeader');
+      if (!widget || !header) return;
+
+      let isDragging = false;
+      let startX = 0;
+      let startY = 0;
+      let initialLeft = 0;
+      let initialTop = 0;
+      let hasMoved = false;
+
+      function onPointerDown(e) {
+        // Do not drag if user clicked an action button
+        if (e.target.closest('button')) return;
+
+        const pointer = e.touches ? e.touches[0] : e;
+        startX = pointer.clientX;
+        startY = pointer.clientY;
+
+        const rect = widget.getBoundingClientRect();
+        initialLeft = rect.left;
+        initialTop = rect.top;
+        hasMoved = false;
+
+        header.style.cursor = 'grabbing';
+
+        if (e.touches) {
+          window.addEventListener('touchmove', onPointerMove, { passive: false });
+          window.addEventListener('touchend', onPointerUp);
+        } else {
+          window.addEventListener('mousemove', onPointerMove);
+          window.addEventListener('mouseup', onPointerUp);
+        }
+      }
+
+      function onPointerMove(e) {
+        const pointer = e.touches ? e.touches[0] : e;
+        const deltaX = pointer.clientX - startX;
+        const deltaY = pointer.clientY - startY;
+
+        if (Math.hypot(deltaX, deltaY) > 5) {
+          if (e.cancelable && e.touches) e.preventDefault();
+          hasMoved = true;
+          isDragging = true;
+
+          // Switch to absolute left/top styles
+          widget.style.bottom = 'auto';
+          widget.style.right = 'auto';
+
+          let newLeft = initialLeft + deltaX;
+          let newTop = initialTop + deltaY;
+
+          // Clamp within screen boundaries
+          const maxLeft = window.innerWidth - widget.offsetWidth;
+          const maxTop = window.innerHeight - widget.offsetHeight;
+
+          newLeft = Math.max(10, Math.min(newLeft, maxLeft - 10));
+          newTop = Math.max(10, Math.min(newTop, maxTop - 10));
+
+          widget.style.left = `${newLeft}px`;
+          widget.style.top = `${newTop}px`;
+        }
+      }
+
+      function onPointerUp(e) {
+        header.style.cursor = 'grab';
+
+        if (e.touches) {
+          window.removeEventListener('touchmove', onPointerMove);
+          window.removeEventListener('touchend', onPointerUp);
+        } else {
+          window.removeEventListener('mousemove', onPointerMove);
+          window.removeEventListener('mouseup', onPointerUp);
+        }
+
+        // If not dragged (just clicked on header bar), toggle expand/collapse
+        if (!hasMoved) {
+          toggleLiveFeed();
+        }
+
+        setTimeout(() => {
+          isDragging = false;
+          hasMoved = false;
+        }, 50);
+      }
+
+      header.addEventListener('mousedown', onPointerDown);
+      header.addEventListener('touchstart', onPointerDown, { passive: true });
+    }
+
+    // Initialize drag listeners
+    initLiveFeedDragging();
+  </script>
+
+</body>
+</html>
+

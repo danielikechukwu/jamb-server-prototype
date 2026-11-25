@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jamb Exam Server - Login</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @font-face {
+      font-family: 'Google Sans';
+      src: url('fonts/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Google Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            jamb: {
+              DEFAULT: '#006633',
+              dark: '#004d26',
+              light: '#e8f5e9',
+              gold: '#D4AF37',
+              darkgold: '#B89726'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-screen overflow-hidden bg-neutral-100 font-sans text-slate-700 antialiased">
+
+  <div class="h-full overflow-hidden">
+    <!-- Main Card Container -->
+    <div class="h-full w-full bg-gradient-to-br from-emerald-100/30 via-white to-white border border-neutral-200/50 flex relative py-3">
+      
+      <!-- Left Side: Auth Form -->
+      <div class="flex-1 flex flex-col justify-between py-8 px-6 lg:px-16 xl:px-24 h-full overflow-y-auto no-scrollbar relative z-10">
+        
+        <!-- Top Logo (Visible on mobile/small screens, hidden on desktop) -->
+        <div class="flex lg:hidden flex-col items-center justify-center gap-2 mb-4">
+          <img src="logo.png" alt="JAMB Logo" class="h-16 w-auto object-contain">
+        </div>
+
+        <div class="hidden lg:flex flex-col items-center justify-center gap-2 mb-4">
+          <h1 class="text-[25px] font-extrabold text-slate-800 text-center mb-1">Welcome admin!</h1>
+        </div>
+
+        <!-- Form Outlet / Center Content -->
+        <div class="w-full max-w-[380px] mx-auto flex-1 flex flex-col justify-center">
+          <div class="flex flex-col items-center w-full">
+            <!-- <h1 class="text-[40px] font-black text-slate-800 text-center mb-1">Welcome admin!.</h1> -->
+            <p class="text-sm text-gray-500 mb-8 font-medium text-center">Please enter your details to continue.</p>
+
+            <form class="w-full flex flex-col gap-4">
+              
+              <!-- Username -->
+              <div class="flex flex-col gap-1.5 p-0">
+                <label for="username" class="text-[11px] font-bold text-gray-700 ml-1 uppercase tracking-wider">
+                  Center ID
+                </label>
+                <input 
+                  type="text" 
+                  class="w-full py-3 px-3.5 bg-white border border-gray-300 rounded-full outline-none text-sm text-gray-700 focus:border-jamb focus:ring-2 focus:ring-jamb/20 transition-all placeholder:text-gray-400" 
+                  placeholder="e.g. 10001" 
+                />
+              </div>
+
+              <!-- Password -->
+              <div class="flex flex-col gap-1.5 p-0 relative">
+                <label for="password" class="text-[11px] font-bold text-gray-700 ml-1 uppercase tracking-wider">
+                  Password
+                </label>
+                <div class="relative w-full">
+                  <input 
+                    type="password" 
+                    name="password" 
+                    class="w-full py-3 px-3.5 pr-12 bg-white border border-gray-300 rounded-full outline-none text-sm text-gray-700 focus:border-jamb focus:ring-2 focus:ring-jamb/20 transition-all placeholder:text-gray-400" 
+                    placeholder="Enter your password"
+                  />
+                  <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer">
+                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.04 12.32a1 1 0 0 1 0-.64C3.42 7.51 7.36 4.5 12 4.5c4.64 0 8.57 3 9.96 7.18a1 1 0 0 1 0 .64C20.58 16.49 16.64 19.5 12 19.5c-4.64 0-8.57-3-9.96-7.18Z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="flex flex-col gap-2.5 mt-2">
+                <a href="app.html" class="w-full py-3 px-4 text-sm font-semibold rounded-full transition-colors flex justify-center items-center text-center gap-2 cursor-pointer outline-none capitalize text-white bg-jamb hover:bg-jamb-dark shadow-sm shadow-jamb/20">
+                  Sign In
+                </a>
+              </div>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- Bottom Links -->
+        <div class="flex justify-between items-center text-[12px] text-gray-400 font-medium mt-8 w-full max-w-[380px] mx-auto">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Local Server: <span class="text-gray-700 font-semibold">Ready</span></span>
+          </div>
+          <span class="text-gray-400">JAMB &copy; 2026</span>
+        </div>
+
+      </div>
+
+      <!-- Right Side: Image Showcase -->
+      <div class="hidden lg:block w-[50%] relative h-full rounded-[2rem] rounded-r-none overflow-hidden bg-neutral-900 translate-x-1">
+     
+        <!-- Top Logo on Right Showcase Card -->
+        <div class="absolute top-8 inset-x-0 z-20 flex justify-center items-center">
+          <div class="bg-white/95 backdrop-blur-md p-2.5 rounded-2xl shadow-lg border border-white/40 flex items-center justify-center">
+            <img src="logo.png" alt="JAMB Logo" class="h-14 w-auto object-contain">
+          </div>
+        </div>
+
+        <!-- Background Image for JAMB Exam Server -->
+        <img 
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop" 
+          alt="JAMB CBT Computer Center" 
+          class="absolute inset-0 w-full h-full object-cover object-center z-0"
+        />
+
+        <!-- JAMB Theme Tint Overlays -->
+        <div class="absolute inset-0 bg-emerald-950/45 mix-blend-multiply z-0 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-gradient-to-tr from-jamb/50 via-emerald-900/30 to-transparent z-0 pointer-events-none"></div>
+
+        <!-- Bottom Gradient for Text Legibility -->
+        <div class="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/40 to-transparent z-10 pointer-events-none"></div>
+
+        <!-- Slider Text & Controls -->
+        <div class="absolute bottom-16 left-0 right-0 z-20 flex flex-col items-center justify-end px-8">
+          
+          <!-- Slide Heading -->
+          <div class="relative w-full mb-6 flex flex-col justify-center items-center text-center">
+            <span class="text-xs uppercase tracking-widest font-bold text-emerald-300 mb-2">
+              Joint Admissions and Matriculation Board
+            </span>
+            <h3 class="text-white text-[26px] font-semibold tracking-tight leading-[1.25] text-center drop-shadow-sm">
+              Empowering Integrity,<br/>Standardizing Nationwide CBT
+            </h3>
+          </div>
+
+          <!-- Pagination Dots -->
+          <div class="flex items-center gap-2">
+            <span class="h-1.5 w-8 rounded-full bg-white shadow-sm"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/40"></span>
+            <span class="h-1.5 w-2 rounded-full bg-white/40"></span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
+
