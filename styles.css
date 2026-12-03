@@ -1,0 +1,146 @@
+@font-face {
+  font-family: 'Google Sans';
+  src: url('fonts/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hide native Edge/Chrome password reveal buttons to prevent overlay conflicts */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
+/* Animations */
+@keyframes feedItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-feed-in {
+  animation: feedItemIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translate3d(1rem, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.toast-enter {
+  animation: toastSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.toast-leave {
+  opacity: 0 !important;
+  transform: translate3d(1rem, 0, 0) !important;
+  transition: opacity 0.22s ease, transform 0.22s ease !important;
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Floating Body-Anchored Popover (mirrors PrimeNG Popover) */
+.popover-panel {
+  position: fixed;
+  z-index: 60;
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+  animation: popoverIn 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.popover-arrow::before,
+.popover-arrow::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  pointer-events: none;
+}
+
+.popover-arrow.popover-placement-bottom::before {
+  top: -8px;
+  border-width: 0 7px 8px 7px;
+  border-color: transparent transparent #e5e7eb transparent;
+}
+
+.popover-arrow.popover-placement-bottom::after {
+  top: -6.5px;
+  border-width: 0 6px 7px 6px;
+  border-color: transparent transparent #ffffff transparent;
+}
+
+.popover-arrow.popover-placement-top::before {
+  bottom: -8px;
+  border-width: 8px 7px 0 7px;
+  border-color: #e5e7eb transparent transparent transparent;
+}
+
+.popover-arrow.popover-placement-top::after {
+  bottom: -6.5px;
+  border-width: 7px 6px 0 6px;
+  border-color: #ffffff transparent transparent transparent;
+}
+
+/* PrimeNG Popover Arrow Alignment Parity */
+.reports-popover::before,
+.reports-popover::after {
+  left: auto !important;
+  right: 2.75rem !important;
+}
+
+.user-popover::before,
+.user-popover::after {
+  left: auto !important;
+  right: 2.5rem !important;
+}
+
+.upload-popover::before,
+.upload-popover::after {
+  left: auto !important;
+  right: 2.25rem !important;
+}
+
+/* Candidate Row Actions Popover - Sleek Border without Arrow */
+.row-action-popover::before,
+.row-action-popover::after {
+  display: none !important;
+}
+
+/* Modal viewport constraint */
+.jamb-dialog-card {
+  max-height: 90vh;
+  overflow-y: auto;
+}

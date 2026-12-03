@@ -3,59 +3,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jamb Exam Server - Login</title>
+  <title>Exam Delivering Server</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    @font-face {
-      font-family: 'Google Sans';
-      src: url('fonts/Google_Sans/GoogleSans-VariableFont_GRAD,opsz,wght.ttf') format('truetype');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-  </style>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Google Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Google Sans"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
           },
           colors: {
             jamb: {
               DEFAULT: '#006633',
-              dark: '#004d26',
-              light: '#e8f5e9',
+              dark: '#004724',
+              deep: '#003319',
+              light: '#f0f9f3',
               gold: '#D4AF37',
-              darkgold: '#B89726'
-            }
-          }
-        }
-      }
-    }
+              darkgold: '#B89726',
+              card: '#28573f',
+            },
+          },
+          spacing: {
+            '4.5': '1.125rem',
+            '88': '22rem',
+          },
+          boxShadow: {
+            xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+          },
+          backdropBlur: {
+            xs: '2px',
+          },
+          maxWidth: {
+            '8xl': '100%',
+          },
+        },
+      },
+    };
   </script>
 </head>
-<body class="h-screen overflow-hidden bg-neutral-100 font-sans text-slate-700 antialiased">
+<body class="h-screen overflow-hidden bg-neutral-100 font-sans text-slate-700 antialiased flex flex-col">
 
   <div class="h-full overflow-hidden">
     <!-- Main Card Container -->
     <div class="h-full w-full bg-gradient-to-br from-emerald-100/30 via-white to-white border border-neutral-200/50 flex relative py-3">
-      
+
       <!-- Left Side: Auth Form -->
       <div class="flex-1 flex flex-col justify-between py-8 px-6 lg:px-16 xl:px-24 h-full overflow-y-auto no-scrollbar relative z-10">
-        
+
         <!-- Top Logo (Visible on mobile/small screens, hidden on desktop) -->
         <div class="flex lg:hidden flex-col items-center justify-center gap-2 mb-4">
-          <img src="logo.png" alt="JAMB Logo" class="h-16 w-auto object-contain">
+          <img src="logo.png" alt="JAMB Logo" width="64" height="64" class="h-16 w-auto object-contain" />
         </div>
 
         <div class="hidden lg:flex flex-col items-center justify-center gap-2 mb-4">
@@ -65,21 +65,28 @@
         <!-- Form Outlet / Center Content -->
         <div class="w-full max-w-[380px] mx-auto flex-1 flex flex-col justify-center">
           <div class="flex flex-col items-center w-full">
-            <!-- <h1 class="text-[40px] font-black text-slate-800 text-center mb-1">Welcome admin!.</h1> -->
             <p class="text-sm text-gray-500 mb-8 font-medium text-center">Please enter your details to continue.</p>
 
-            <form class="w-full flex flex-col gap-4">
-              
-              <!-- Username -->
+            <form id="loginForm" class="w-full flex flex-col gap-4" novalidate autocomplete="off">
+
+              <!-- Centre ID -->
               <div class="flex flex-col gap-1.5 p-0">
-                <label for="username" class="text-[11px] font-bold text-gray-700 ml-1 uppercase tracking-wider">
-                  Center ID
+                <label for="centerId" class="text-[11px] font-bold text-gray-700 ml-1 uppercase tracking-wider">
+                  Centre ID
                 </label>
-                <input 
-                  type="text" 
-                  class="w-full py-3 px-3.5 bg-white border border-gray-300 rounded-full outline-none text-sm text-gray-700 focus:border-jamb focus:ring-2 focus:ring-jamb/20 transition-all placeholder:text-gray-400" 
-                  placeholder="e.g. 10001" 
+                <input
+                  id="centerId"
+                  name="username"
+                  type="text"
+                  data-disable-autofill
+                  autocomplete="off"
+                  autocapitalize="off"
+                  autocorrect="off"
+                  spellcheck="false"
+                  class="w-full py-3 px-3.5 bg-white border border-gray-300 rounded-full outline-none text-sm text-gray-700 focus:border-jamb focus:ring-2 focus:ring-jamb/20 transition-all placeholder:text-gray-400"
+                  placeholder="e.g. 10001"
                 />
+                <span id="usernameError" class="hidden text-xs text-rose-500 ml-3"></span>
               </div>
 
               <!-- Password -->
@@ -88,57 +95,95 @@
                   Password
                 </label>
                 <div class="relative w-full">
-                  <input 
-                    type="password" 
-                    name="password" 
-                    class="w-full py-3 px-3.5 pr-12 bg-white border border-gray-300 rounded-full outline-none text-sm text-gray-700 focus:border-jamb focus:ring-2 focus:ring-jamb/20 transition-all placeholder:text-gray-400" 
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    data-disable-autofill
+                    autocomplete="one-time-code"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    class="w-full py-3 px-3.5 pr-12 bg-white border border-gray-300 rounded-full outline-none text-sm text-gray-700 focus:border-jamb focus:ring-2 focus:ring-jamb/20 transition-all placeholder:text-gray-400"
                     placeholder="Enter your password"
                   />
-                  <button type="button" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer">
-                    <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
-                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.04 12.32a1 1 0 0 1 0-.64C3.42 7.51 7.36 4.5 12 4.5c4.64 0 8.57 3 9.96 7.18a1 1 0 0 1 0 .64C20.58 16.49 16.64 19.5 12 19.5c-4.64 0-8.57-3-9.96-7.18Z" />
+                  <button
+                    type="button"
+                    id="togglePasswordBtn"
+                    class="absolute right-3.5 top-1/2 -translate-y-1/2 z-20 p-1.5 text-gray-400 hover:text-gray-600 cursor-pointer focus:outline-none rounded-full flex items-center justify-center transition-colors"
+                    aria-label="Show password"
+                  >
+                    <!-- Eye (Show) -->
+                    <svg id="eyeShowIcon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5 pointer-events-none">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178Z" />
                       <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+                    <!-- Eye Slash (Hide) -->
+                    <svg id="eyeHideIcon" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-5 pointer-events-none hidden">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.498a10.522 10.522 0 0 1-4.293 5.775M6.228 6.228 3 3m3.228 3.228 3.65 3.65m7.894 7.894L21 21m-3.228-3.228-3.65-3.65m0 0a3 3 0 1 0-4.243-4.243m4.242 4.242L9.88 9.88" />
                     </svg>
                   </button>
                 </div>
+                <span id="passwordError" class="hidden text-xs text-rose-500 ml-3"></span>
+              </div>
+
+              <!-- Server Error Alert -->
+              <div
+                id="serverErrorAlert"
+                role="alert"
+                aria-live="polite"
+                class="hidden flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+              >
+                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-4 shrink-0 mt-0.5 text-rose-600">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+                </svg>
+                <span id="serverErrorText"></span>
               </div>
 
               <!-- Action Buttons -->
               <div class="flex flex-col gap-2.5 mt-2">
-                <a href="app.html" class="w-full py-3 px-4 text-sm font-semibold rounded-full transition-colors flex justify-center items-center text-center gap-2 cursor-pointer outline-none capitalize text-white bg-jamb hover:bg-jamb-dark shadow-sm shadow-jamb/20">
-                  Sign In
-                </a>
+                <button
+                  type="submit"
+                  id="loginSubmitBtn"
+                  class="w-full py-3 px-4 text-sm font-semibold rounded-full transition-colors flex justify-center items-center text-center gap-2 cursor-pointer outline-none capitalize text-white bg-jamb hover:bg-jamb-dark shadow-sm shadow-jamb/20 disabled:opacity-60 disabled:cursor-not-allowed"
+                >
+                  <svg id="loginSpinner" class="hidden animate-spin -ml-1 mr-2 size-4 text-white" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                  </svg>
+                  <span id="loginBtnLabel">Sign In</span>
+                </button>
               </div>
 
             </form>
           </div>
         </div>
 
-        <!-- Bottom Links -->
+        <!-- Footer Copyright -->
         <div class="flex justify-between items-center text-[12px] text-gray-400 font-medium mt-8 w-full max-w-[380px] mx-auto">
           <div class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>Local Server: <span class="text-gray-700 font-semibold">Ready</span></span>
           </div>
-          <span class="text-gray-400">JAMB &copy; 2026</span>
+          <span class="text-gray-400">JAMB &copy; <span id="copyrightYear">2026</span></span>
         </div>
 
       </div>
 
       <!-- Right Side: Image Showcase -->
       <div class="hidden lg:block w-[50%] relative h-full rounded-[2rem] rounded-r-none overflow-hidden bg-neutral-900 translate-x-1">
-     
+
         <!-- Top Logo on Right Showcase Card -->
         <div class="absolute top-8 inset-x-0 z-20 flex justify-center items-center">
           <div class="bg-white/95 backdrop-blur-md p-2.5 rounded-2xl shadow-lg border border-white/40 flex items-center justify-center">
-            <img src="logo.png" alt="JAMB Logo" class="h-14 w-auto object-contain">
+            <img src="logo.png" alt="JAMB Logo" width="56" height="56" class="h-14 w-auto object-contain" />
           </div>
         </div>
 
         <!-- Background Image for JAMB Exam Server -->
-        <img 
-          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop" 
-          alt="JAMB CBT Computer Center" 
+        <img
+          src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1600&auto=format&fit=crop"
+          alt="JAMB CBT Computer Centre"
           class="absolute inset-0 w-full h-full object-cover object-center z-0"
         />
 
@@ -151,14 +196,14 @@
 
         <!-- Slider Text & Controls -->
         <div class="absolute bottom-16 left-0 right-0 z-20 flex flex-col items-center justify-end px-8">
-          
+
           <!-- Slide Heading -->
           <div class="relative w-full mb-6 flex flex-col justify-center items-center text-center">
             <span class="text-xs uppercase tracking-widest font-bold text-emerald-300 mb-2">
               Joint Admissions and Matriculation Board
             </span>
             <h3 class="text-white text-[26px] font-semibold tracking-tight leading-[1.25] text-center drop-shadow-sm">
-              Empowering Integrity,<br/>Standardizing Nationwide CBT
+              Empowering Integrity,<br />Standardizing Nationwide CBT
             </h3>
           </div>
 
@@ -176,6 +221,171 @@
     </div>
   </div>
 
+  <script src="js/ui-core.js"></script>
+  <script src="js/mock-store.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const form = document.getElementById('loginForm');
+      const centerIdInput = document.getElementById('centerId');
+      const passwordInput = document.getElementById('password');
+      const usernameError = document.getElementById('usernameError');
+      const passwordError = document.getElementById('passwordError');
+      const serverErrorAlert = document.getElementById('serverErrorAlert');
+      const serverErrorText = document.getElementById('serverErrorText');
+      const togglePasswordBtn = document.getElementById('togglePasswordBtn');
+      const eyeShowIcon = document.getElementById('eyeShowIcon');
+      const eyeHideIcon = document.getElementById('eyeHideIcon');
+      const submitBtn = document.getElementById('loginSubmitBtn');
+      const loginSpinner = document.getElementById('loginSpinner');
+      const loginBtnLabel = document.getElementById('loginBtnLabel');
+      const copyrightYear = document.getElementById('copyrightYear');
+
+      if (copyrightYear) {
+        copyrightYear.textContent = String(new Date().getFullYear());
+      }
+
+      const touched = {
+        username: false,
+        password: false,
+      };
+      let showPassword = false;
+      let isSubmitting = false;
+
+      function getUsernameValidationError() {
+        const val = centerIdInput.value.trim();
+        if (!val) return 'Centre ID is required';
+        return '';
+      }
+
+      function getPasswordValidationError() {
+        const val = passwordInput.value;
+        if (!val) return 'Password is required';
+        if (val.length < 4) return 'Password must be at least 4 characters';
+        return '';
+      }
+
+      function renderFieldErrors() {
+        const userErr = touched.username ? getUsernameValidationError() : '';
+        if (userErr) {
+          centerIdInput.classList.add('border-rose-400');
+          centerIdInput.classList.remove('border-gray-300');
+          usernameError.textContent = userErr;
+          usernameError.classList.remove('hidden');
+        } else {
+          centerIdInput.classList.remove('border-rose-400');
+          centerIdInput.classList.add('border-gray-300');
+          usernameError.textContent = '';
+          usernameError.classList.add('hidden');
+        }
+
+        const passErr = touched.password ? getPasswordValidationError() : '';
+        if (passErr) {
+          passwordInput.classList.add('border-rose-400');
+          passwordInput.classList.remove('border-gray-300');
+          passwordError.textContent = passErr;
+          passwordError.classList.remove('hidden');
+        } else {
+          passwordInput.classList.remove('border-rose-400');
+          passwordInput.classList.add('border-gray-300');
+          passwordError.textContent = '';
+          passwordError.classList.add('hidden');
+        }
+      }
+
+      function clearServerError() {
+        if (!serverErrorAlert.classList.contains('hidden')) {
+          serverErrorAlert.classList.add('hidden');
+          serverErrorText.textContent = '';
+        }
+      }
+
+      function showServerError(msg) {
+        serverErrorText.textContent = msg;
+        serverErrorAlert.classList.remove('hidden');
+      }
+
+      function setSubmitting(submitting) {
+        isSubmitting = submitting;
+        submitBtn.disabled = submitting;
+        if (submitting) {
+          loginSpinner.classList.remove('hidden');
+          loginBtnLabel.textContent = 'Signing in...';
+        } else {
+          loginSpinner.classList.add('hidden');
+          loginBtnLabel.textContent = 'Sign In';
+        }
+      }
+
+      if (togglePasswordBtn) {
+        togglePasswordBtn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          showPassword = !showPassword;
+          passwordInput.type = showPassword ? 'text' : 'password';
+          togglePasswordBtn.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
+          if (showPassword) {
+            eyeShowIcon.classList.add('hidden');
+            eyeHideIcon.classList.remove('hidden');
+          } else {
+            eyeShowIcon.classList.remove('hidden');
+            eyeHideIcon.classList.add('hidden');
+          }
+        });
+      }
+
+      centerIdInput.addEventListener('input', function () {
+        clearServerError();
+        if (touched.username) renderFieldErrors();
+      });
+
+      centerIdInput.addEventListener('blur', function () {
+        touched.username = true;
+        renderFieldErrors();
+      });
+
+      passwordInput.addEventListener('input', function () {
+        clearServerError();
+        if (touched.password) renderFieldErrors();
+      });
+
+      passwordInput.addEventListener('blur', function () {
+        touched.password = true;
+        renderFieldErrors();
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        clearServerError();
+        touched.username = true;
+        touched.password = true;
+        renderFieldErrors();
+
+        if (getUsernameValidationError() || getPasswordValidationError()) {
+          return;
+        }
+
+        setSubmitting(true);
+
+        setTimeout(function () {
+          const result = MockStore.login(centerIdInput.value.trim(), passwordInput.value);
+          if (!result.ok) {
+            setSubmitting(false);
+            showServerError(result.error || 'Sorry! Unable to complete login.');
+            return;
+          }
+          window.location.href = 'app.html';
+        }, 550);
+      });
+
+      window.addEventListener('DOMContentLoaded', function () {
+        JambUI.initDisableAutofill();
+        JambUI.toast.consumeFlash();
+      });
+    })();
+  </script>
 </body>
 </html>
-
