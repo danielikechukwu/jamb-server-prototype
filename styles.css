@@ -144,3 +144,167 @@ input::-ms-clear {
   max-height: 90vh;
   overflow-y: auto;
 }
+
+/* PrimeNG 22.1.4 + @primeuix/themes 3.1.0 Aura Toast Parity */
+.p-toast {
+  position: fixed;
+  width: 18.75rem;
+  max-width: calc(100vw - 2rem);
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  white-space: pre-line;
+  word-break: break-word;
+  pointer-events: none;
+}
+
+.p-toast-top-right {
+  top: 2rem;
+  right: 2rem;
+}
+
+.p-toast-message {
+  position: relative;
+  width: 100%;
+  pointer-events: auto;
+  outline: none;
+  border-width: 1px;
+  border-style: solid;
+  border-radius: 6px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.p-toast-message-content {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.75rem;
+  gap: 0.5rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.p-toast-message-icon {
+  flex-shrink: 0;
+  width: 1rem;
+  height: 1rem;
+  margin: 2px 0 0 0;
+}
+
+.p-toast-message-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-right: 1.5rem;
+}
+
+.p-toast-summary {
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: inherit;
+}
+
+.p-toast-detail {
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #334155;
+}
+
+.p-toast-close-button {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  color: inherit;
+  border: none;
+  padding: 0;
+  margin: 0;
+  user-select: none;
+  transition: background 0.3s, color 0.3s, outline-color 0.3s, box-shadow 0.3s;
+}
+
+.p-toast-close-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+/* Info (Blue) */
+.p-toast-message-info {
+  background: rgba(239, 246, 255, 0.95);
+  background: color-mix(in srgb, #eff6ff, transparent 5%);
+  border-color: #bfdbfe;
+  color: #2563eb;
+  box-shadow: 0px 4px 8px 0px rgba(59, 130, 246, 0.04);
+}
+
+.p-toast-message-info .p-toast-detail {
+  color: #334155;
+}
+
+.p-toast-message-info .p-toast-close-button:hover {
+  background: #dbeafe;
+}
+
+/* Success (Green) */
+.p-toast-message-success {
+  background: rgba(240, 253, 244, 0.95);
+  background: color-mix(in srgb, #f0fdf4, transparent 5%);
+  border-color: #bbf7d0;
+  color: #16a34a;
+  box-shadow: 0px 4px 8px 0px rgba(34, 197, 94, 0.04);
+}
+
+.p-toast-message-success .p-toast-detail {
+  color: #334155;
+}
+
+.p-toast-message-success .p-toast-close-button:hover {
+  background: #dcfce7;
+}
+
+/* Warn (Yellow) */
+.p-toast-message-warn {
+  background: rgba(254, 252, 232, 0.95);
+  background: color-mix(in srgb, #fefce8, transparent 5%);
+  border-color: #fef08a;
+  color: #ca8a04;
+  box-shadow: 0px 4px 8px 0px rgba(234, 179, 8, 0.04);
+}
+
+.p-toast-message-warn .p-toast-detail {
+  color: #334155;
+}
+
+.p-toast-message-warn .p-toast-close-button:hover {
+  background: #fef9c3;
+}
+
+/* Error (Red) */
+.p-toast-message-error {
+  background: rgba(254, 242, 242, 0.95);
+  background: color-mix(in srgb, #fef2f2, transparent 5%);
+  border-color: #fecaca;
+  color: #dc2626;
+  box-shadow: 0px 4px 8px 0px rgba(239, 68, 68, 0.04);
+}
+
+.p-toast-message-error .p-toast-detail {
+  color: #334155;
+}
+
+.p-toast-message-error .p-toast-close-button:hover {
+  background: #fee2e2;
+}

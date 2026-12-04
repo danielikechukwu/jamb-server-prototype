@@ -1147,7 +1147,7 @@
 
       function renderDownloadServerGrid() {
         const scheduler = MockStore.getSchedulerState();
-        const servers = scheduler.availableServers || ['MTN', 'GLO', 'AIRTEL', 'OTHER'];
+        const servers = scheduler.availableServers || ['MTN', 'AIRTEL', 'GLO', 'OTHER'];
         const grid = document.getElementById('downloadServerGrid');
 
         grid.innerHTML = servers

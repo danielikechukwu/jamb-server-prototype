@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'jamb_prototype_store_v6';
+  const STORAGE_KEY = 'jamb_prototype_store_v7';
 
   function isoTodayAt(hour, minute, dayOffset) {
     const d = new Date();
@@ -722,7 +722,7 @@
       },
       scheduler: {
         activeServer: 'MTN',
-        availableServers: ['MTN', 'GLO', 'AIRTEL', 'OTHER'],
+        availableServers: ['MTN', 'AIRTEL', 'GLO', 'OTHER'],
       },
       exams: exams,
       candidatesByExam: candidatesByExam,

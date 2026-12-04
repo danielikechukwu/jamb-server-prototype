@@ -31,53 +31,43 @@
     toastContainer.id = 'jambToastContainer';
     toastContainer.setAttribute('aria-live', 'polite');
     toastContainer.setAttribute('aria-atomic', 'false');
-    toastContainer.className =
-      'fixed top-5 right-5 z-[100] flex flex-col gap-2.5 w-[25rem] max-w-[calc(100vw-2rem)] pointer-events-none';
+    toastContainer.className = 'p-toast p-component p-toast-top-right';
     if (document.body) {
       document.body.appendChild(toastContainer);
     }
     return toastContainer;
   }
 
+  const TOAST_CLOSE_ICON_PATH =
+    'M14.4199 4.51962C14.7128 4.22696 15.1876 4.22685 15.4805 4.51962C15.7731 4.81246 15.7731 5.28732 15.4805 5.58016L11.0606 10L15.4805 14.4199C15.773 14.7129 15.7732 15.1877 15.4805 15.4805C15.1877 15.7732 14.7128 15.773 14.4199 15.4805L10 11.0606L5.58014 15.4805C5.2873 15.7731 4.81245 15.7731 4.5196 15.4805C4.22682 15.1876 4.22692 14.7128 4.5196 14.4199L8.93949 10L4.5196 5.58016C4.22676 5.28727 4.22673 4.8125 4.5196 4.51962C4.81248 4.22677 5.28726 4.22678 5.58014 4.51962L10 8.93951L14.4199 4.51962Z';
+
   function getToastSeverityConfig(severity) {
     switch (String(severity || 'info').toLowerCase()) {
       case 'success':
         return {
-          cardClass: 'bg-emerald-50/95 border-emerald-200 text-emerald-900',
-          iconClass: 'text-emerald-600',
-          summaryClass: 'text-emerald-950',
-          detailClass: 'text-emerald-800',
-          closeClass: 'text-emerald-600/70 hover:text-emerald-900 hover:bg-emerald-100/80',
-          iconPath: 'M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z',
+          severityClass: 'p-toast-message-success',
+          iconPath:
+            'M17.4697 3.96973C17.7626 3.67684 18.2373 3.67684 18.5302 3.96973C18.8231 4.26262 18.8231 4.73738 18.5302 5.03028L7.53022 16.0303C7.23732 16.3232 6.76256 16.3232 6.46967 16.0303L1.46967 11.0303C1.17678 10.7374 1.17678 10.2626 1.46967 9.96973C1.76256 9.67684 2.23732 9.67684 2.53022 9.96973L6.99994 14.4395L17.4697 3.96973Z',
         };
       case 'error':
         return {
-          cardClass: 'bg-rose-50/95 border-rose-200 text-rose-900',
-          iconClass: 'text-rose-600',
-          summaryClass: 'text-rose-950',
-          detailClass: 'text-rose-800',
-          closeClass: 'text-rose-600/70 hover:text-rose-900 hover:bg-rose-100/80',
-          iconPath: 'M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z',
+          severityClass: 'p-toast-message-error',
+          iconPath:
+            'M10 1C14.9706 1 19 5.02944 19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1ZM10 2.5C5.85786 2.5 2.5 5.85786 2.5 10C2.5 14.1421 5.85786 17.5 10 17.5C14.1421 17.5 17.5 14.1421 17.5 10C17.5 5.85786 14.1421 2.5 10 2.5ZM12.4697 6.46973C12.7626 6.17683 13.2374 6.17683 13.5303 6.46973C13.8232 6.76262 13.8232 7.23738 13.5303 7.53027L11.0605 10L13.5303 12.4697C13.8232 12.7626 13.8232 13.2374 13.5303 13.5303C13.2374 13.8232 12.7626 13.8232 12.4697 13.5303L10 11.0605L7.53027 13.5303C7.23738 13.8232 6.76262 13.8232 6.46973 13.5303C6.17683 13.2374 6.17683 12.7626 6.46973 12.4697L8.93945 10L6.46973 7.53027C6.17683 7.23738 6.17683 6.76262 6.46973 6.46973C6.76262 6.17683 7.23738 6.17683 7.53027 6.46973L10 8.93945L12.4697 6.46973Z',
         };
       case 'warn':
       case 'warning':
         return {
-          cardClass: 'bg-amber-50/95 border-amber-200 text-amber-900',
-          iconClass: 'text-amber-600',
-          summaryClass: 'text-amber-950',
-          detailClass: 'text-amber-800',
-          closeClass: 'text-amber-600/70 hover:text-amber-900 hover:bg-amber-100/80',
-          iconPath: 'M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z',
+          severityClass: 'p-toast-message-warn',
+          iconPath:
+            'M10 2.25C10.2691 2.25005 10.5179 2.39429 10.6514 2.62793L18.6514 16.6279C18.7839 16.8599 18.7825 17.1448 18.6485 17.376C18.5143 17.6072 18.2673 17.75 18 17.75H2C1.73266 17.75 1.48576 17.6072 1.35156 17.376C1.21753 17.1448 1.21609 16.86 1.34863 16.6279L9.34864 2.62793C9.48218 2.39428 9.73089 2.25 10 2.25ZM3.29297 16.25H16.7071L10 4.51172L3.29297 16.25ZM10 13.25C10.4142 13.2501 10.75 13.5858 10.75 14V14.5C10.75 14.9142 10.4142 15.2499 10 15.25C9.5858 15.25 9.25001 14.9142 9.25001 14.5V14C9.25001 13.5858 9.5858 13.25 10 13.25ZM10 7.25C10.4142 7.25007 10.75 7.58583 10.75 8V11.5C10.75 11.9142 10.4142 12.2499 10 12.25C9.5858 12.25 9.25001 11.9142 9.25001 11.5V8C9.25001 7.58579 9.5858 7.25 10 7.25Z',
         };
       case 'info':
       default:
         return {
-          cardClass: 'bg-sky-50/95 border-sky-200 text-sky-900',
-          iconClass: 'text-sky-600',
-          summaryClass: 'text-sky-950',
-          detailClass: 'text-sky-800',
-          closeClass: 'text-sky-600/70 hover:text-sky-900 hover:bg-sky-100/80',
-          iconPath: 'M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z',
+          severityClass: 'p-toast-message-info',
+          iconPath:
+            'M10 1C14.9706 1 19 5.02944 19 10C19 14.9706 14.9706 19 10 19C5.02944 19 1 14.9706 1 10C1 5.02944 5.02944 1 10 1ZM10 2.5C5.85786 2.5 2.5 5.85786 2.5 10C2.5 14.1421 5.85786 17.5 10 17.5C14.1421 17.5 17.5 14.1421 17.5 10C17.5 5.85786 14.1421 2.5 10 2.5ZM10 8.25C10.4142 8.25 10.75 8.58579 10.75 9V14C10.75 14.4142 10.4142 14.75 10 14.75C9.58579 14.75 9.25 14.4142 9.25 14V9C9.25 8.58579 9.58579 8.25 10 8.25ZM10 5.25C10.4142 5.25 10.75 5.58579 10.75 6V6.5C10.75 6.91421 10.4142 7.25 10 7.25C9.58579 7.25 9.25 6.91421 9.25 6.5V6C9.25 5.58579 9.58579 5.25 10 5.25Z',
         };
     }
   }
@@ -105,41 +95,33 @@
 
       const card = document.createElement('div');
       card.setAttribute('role', 'alert');
-      card.className =
-        'pointer-events-auto toast-enter backdrop-blur-md border rounded-xl shadow-lg p-3.5 flex items-start gap-3 transition-all ' +
-        cfg.cardClass;
+      card.setAttribute('aria-live', 'assertive');
+      card.setAttribute('aria-atomic', 'true');
+      card.className = 'p-toast-message toast-enter ' + cfg.severityClass;
 
       card.innerHTML =
-        '<svg class="size-5 shrink-0 mt-0.5 ' +
-        cfg.iconClass +
-        '" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
-        '<path stroke-linecap="round" stroke-linejoin="round" d="' +
+        '<div class="p-toast-message-content">' +
+        '<svg class="p-toast-message-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+        '<path d="' +
         cfg.iconPath +
-        '" />' +
+        '" fill="currentColor" />' +
         '</svg>' +
-        '<div class="flex-1 min-w-0">' +
+        '<div class="p-toast-message-text">' +
         (summary
-          ? '<div class="text-xs font-bold leading-snug ' +
-            cfg.summaryClass +
-            '">' +
-            escapeHtml(summary) +
-            '</div>'
+          ? '<div class="p-toast-summary">' + escapeHtml(summary) + '</div>'
           : '') +
         (detail
-          ? '<div class="text-xs leading-relaxed mt-0.5 ' +
-            cfg.detailClass +
-            '">' +
-            escapeHtml(detail) +
-            '</div>'
+          ? '<div class="p-toast-detail">' + escapeHtml(detail) + '</div>'
           : '') +
         '</div>' +
-        '<button type="button" class="toast-close-btn shrink-0 size-6 rounded-lg flex items-center justify-center transition-colors cursor-pointer ' +
-        cfg.closeClass +
-        '" aria-label="Close notification">' +
-        '<svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">' +
-        '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />' +
+        '<button type="button" class="p-toast-close-button toast-close-btn" aria-label="Close">' +
+        '<svg class="p-toast-close-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">' +
+        '<path d="' +
+        TOAST_CLOSE_ICON_PATH +
+        '" fill="currentColor" />' +
         '</svg>' +
-        '</button>';
+        '</button>' +
+        '</div>';
 
       let dismissTimer = null;
       const closeBtn = card.querySelector('.toast-close-btn');
@@ -750,17 +732,17 @@
           sub: 'Server 1',
           dotClass: 'bg-amber-400 ring-amber-100',
         };
-      case 'GLO':
-        return {
-          name: 'GLO Server',
-          sub: 'Server 2',
-          dotClass: 'bg-emerald-500 ring-emerald-100',
-        };
       case 'AIRTEL':
         return {
           name: 'AIRTEL Server',
-          sub: 'Server 3',
+          sub: 'Server 2',
           dotClass: 'bg-rose-500 ring-rose-100',
+        };
+      case 'GLO':
+        return {
+          name: 'GLO Server',
+          sub: 'Server 3',
+          dotClass: 'bg-emerald-500 ring-emerald-100',
         };
       case 'OTHER':
         return {
