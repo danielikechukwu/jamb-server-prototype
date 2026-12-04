@@ -249,7 +249,7 @@
                         d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                   </span>
-                  <span class="text-white/80 text-xs sm:text-sm font-semibold">Completed Today</span>
+                  <span class="text-white/80 text-xs sm:text-sm font-semibold">Completed</span>
                 </div>
                 <div id="kpiCompletedToday" class="font-bold text-2xl sm:text-3xl text-white tracking-tight">0</div>
               </div>
@@ -1850,15 +1850,15 @@
             examFilter === 'all'
               ? []
               : MockStore.getTechnicalIssues().filter(function (item) {
-                  const matchesExam = item.assessment_id === examFilter;
-                  const matchesSearch =
-                    !q ||
-                    (item.category && item.category.toLowerCase().includes(q)) ||
-                    (item.issue && item.issue.toLowerCase().includes(q)) ||
-                    (item.center_id && item.center_id.toLowerCase().includes(q)) ||
-                    (item.id && item.id.toLowerCase().includes(q));
-                  return matchesExam && matchesSearch;
-                });
+                const matchesExam = item.assessment_id === examFilter;
+                const matchesSearch =
+                  !q ||
+                  (item.category && item.category.toLowerCase().includes(q)) ||
+                  (item.issue && item.issue.toLowerCase().includes(q)) ||
+                  (item.center_id && item.center_id.toLowerCase().includes(q)) ||
+                  (item.id && item.id.toLowerCase().includes(q));
+                return matchesExam && matchesSearch;
+              });
 
           if (filteredIssues.length === 0) {
             reportsDrawerBody.innerHTML =
