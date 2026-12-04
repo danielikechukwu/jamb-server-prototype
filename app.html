@@ -954,10 +954,10 @@
           badges.push('<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-red-800 border border-red-200/80">Technical report</span>');
         }
         if ((exam.malpractice_count || 0) > 0) {
-          badges.push('<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-50 text-rose-800 border border-rose-200/80">Malpractice: ' + exam.malpractice_count + '</span>');
+          badges.push('<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-50 text-rose-800 border border-rose-200/80">Malpractice(s) ' + exam.malpractice_count + '</span>');
         }
         if ((exam.technical_issues_count || 0) > 0) {
-          badges.push('<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-red-800 border border-red-200/80">Technical: ' + exam.technical_issues_count + '</span>');
+          badges.push('<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-red-800 border border-red-200/80">Technical Issue(s) ' + exam.technical_issues_count + '</span>');
         }
 
         return badges.join('');
@@ -1862,7 +1862,11 @@
 
           if (filteredIssues.length === 0) {
             reportsDrawerBody.innerHTML =
-              '<div class="py-12 text-center text-gray-400 text-xs">No technical issues found matching this filter.</div>';
+              '<div class="py-12 text-center text-gray-400 text-xs">' +
+              (examFilter === 'all'
+                ? 'No technical issue available'
+                : 'No technical issues found matching this filter.') +
+              '</div>';
             return;
           }
 
@@ -1940,9 +1944,11 @@
           if (reports.length === 0) {
             reportsDrawerBody.innerHTML =
               '<div class="py-12 text-center text-gray-400 text-xs">' +
-              (q
-                ? 'No technical report found matching this filter.'
-                : 'No technical report available for this examination.') +
+              (examFilter === 'all'
+                ? 'No technical report available'
+                : q
+                  ? 'No technical report found matching this filter.'
+                  : 'No technical report available for this examination.') +
               '</div>';
             return;
           }
@@ -1993,6 +1999,11 @@
         if (examFilter !== 'all') {
           MockStore.getMalpracticeRecords().forEach(function (item) {
             if (item.assessment_id !== examFilter) return;
+            const isBatched = Boolean(
+              item.is_batched ||
+              (Array.isArray(item.candidates) && item.candidates.length > 1) ||
+              (Array.isArray(item.login_values) && item.login_values.length > 1)
+            );
             if (Array.isArray(item.candidates) && item.candidates.length > 0) {
               item.candidates.forEach(function (cand) {
                 flattened.push({
@@ -2000,6 +2011,7 @@
                   malpractice_code: item.malpractice_code,
                   reason: item.reason,
                   created_at: item.created_at,
+                  isBatched: isBatched,
                   candidateName: (cand && cand.name ? cand.name : '').trim(),
                   candidateLoginValue: (cand && cand.login_value ? cand.login_value : '').trim(),
                 });
@@ -2010,6 +2022,7 @@
                 malpractice_code: item.malpractice_code,
                 reason: item.reason,
                 created_at: item.created_at,
+                isBatched: isBatched,
                 candidateName: '',
                 candidateLoginValue: '',
               });
@@ -2030,7 +2043,11 @@
 
         if (filteredMal.length === 0) {
           reportsDrawerBody.innerHTML =
-            '<div class="py-12 text-center text-gray-400 text-xs">No malpractice records logged for this filter.</div>';
+            '<div class="py-12 text-center text-gray-400 text-xs">' +
+            (examFilter === 'all'
+              ? 'No malpractice record logged'
+              : 'No malpractice records logged for this filter.') +
+            '</div>';
           return;
         }
 
@@ -2045,6 +2062,9 @@
                 '<span class="text-[11px] text-gray-400">' +
                 JambUI.escapeHtml(JambUI.formatSchedule(item.created_at)) +
                 '</span>' +
+                (item.isBatched
+                  ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide bg-amber-50 text-amber-800 border border-amber-300/80">BATCHED</span>'
+                  : '') +
                 '</div>' +
                 '<h4 class="text-xs font-bold text-gray-900">' +
                 JambUI.escapeHtml(item.malpractice_code) +

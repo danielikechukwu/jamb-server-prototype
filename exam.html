@@ -1340,6 +1340,13 @@
       // ===================================================================
       // Candidates Table, Filtering, Selection & Pagination
       // ===================================================================
+      function formatCandidateDisplayName(rawName) {
+        const str = String(rawName || '').trim();
+        if (!str) return '';
+        const commaIdx = str.indexOf(',');
+        return commaIdx !== -1 ? str.slice(commaIdx + 1).trim() : str;
+      }
+
       function getCandidateIpSwaps(c) {
         if (c.ip_swaps && c.ip_swaps.length > 0) return c.ip_swaps;
         if (c.ip_addresses && c.ip_addresses.length > 1) {
@@ -1373,9 +1380,10 @@
           }
 
           const swaps = getCandidateIpSwaps(c);
+          const displayName = formatCandidateDisplayName(c.name);
           const matchesSearch =
             !q ||
-            (c.name && c.name.toLowerCase().includes(q)) ||
+            (displayName && displayName.toLowerCase().includes(q)) ||
             (c.login_field && c.login_field.toLowerCase().includes(q)) ||
             (c.current_ip && c.current_ip.toLowerCase().includes(q)) ||
             swaps.some(function (s) {
@@ -1503,14 +1511,10 @@
                     .join('') +
                   '</div></div>';
               } else {
-                const displayIp = loginCount > 0 && c.current_ip ? c.current_ip : 'N/A';
                 ipCellHtml =
-                  '<div class="space-y-1">' +
-                  '<span class="inline-flex items-center px-2 py-0.5 rounded font-medium text-[11px] bg-gray-100 text-gray-600">0 release</span>' +
-                  '<div class="text-gray-500 text-xs font-mono">' +
-                  JambUI.escapeHtml(displayIp) +
-                  '</div></div>';
+                  '<span class="inline-flex items-center px-2 py-0.5 rounded font-medium text-[11px] bg-gray-100 text-gray-600">0 release</span>';
               }
+              const currentIp = loginCount > 0 && c.current_ip ? String(c.current_ip).trim() : '';
 
               // Subject Breakdown
               const sections = (c.section_attempts && c.section_attempts.sections) || [];
@@ -1523,7 +1527,7 @@
                       const totalItems = s.total_items || 0;
                       const attempted = s.total_attempted || 0;
                       const pct = totalItems > 0 ? Math.min(Math.round((attempted / totalItems) * 100), 100) : 0;
-                      const subjLabel = JambUI.formatSubjectName(s.name);
+                      const subjLabel = JambUI.formatSubjectName(s.name).toUpperCase();
                       return (
                         '<div class="w-28">' +
                         '<div class="flex items-center justify-between text-[11px] mb-0.5">' +
@@ -1564,7 +1568,7 @@
                 '</td>' +
                 '<td class="py-3.5 px-4">' +
                 '<div class="font-bold text-gray-900 text-xs">' +
-                JambUI.escapeHtml(c.name) +
+                JambUI.escapeHtml(formatCandidateDisplayName(c.name)) +
                 '</div>' +
                 '<div class="flex items-center gap-2 text-[11px] text-gray-400 mt-0.5">' +
                 '<span class="text-[#6b7280] text-[11px]">' +
@@ -1591,6 +1595,7 @@
                 ((c.duration_mins || 0) > 1 ? 'mins' : 'min') +
                 '</td>' +
                 '<td class="py-3.5 px-4 text-gray-700 whitespace-nowrap text-xs">' +
+                '<div class="space-y-1">' +
                 '<span class="inline-flex items-center px-2 py-0.5 rounded font-semibold text-[11px] ' +
                 (loginCount > 1
                   ? 'bg-amber-50 text-amber-700 border border-amber-200'
@@ -1600,6 +1605,10 @@
                 ' ' +
                 (loginCount === 1 ? 'login' : 'logins') +
                 '</span>' +
+                (currentIp
+                  ? '<div class="text-gray-500 text-xs font-mono">' + JambUI.escapeHtml(currentIp) + '</div>'
+                  : '') +
+                '</div>' +
                 '</td>' +
                 '<td class="py-3.5 px-4 text-xs whitespace-nowrap">' +
                 ipCellHtml +

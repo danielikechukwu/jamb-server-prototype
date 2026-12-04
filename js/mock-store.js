@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'jamb_prototype_store_v4';
+  const STORAGE_KEY = 'jamb_prototype_store_v6';
 
   function isoTodayAt(hour, minute, dayOffset) {
     const d = new Date();
@@ -51,44 +51,6 @@
     'Chisom Ruth',
   ];
 
-  const SURNAMES = [
-    'CHUKWUMA',
-    'BELLO',
-    'ADEKUNLE',
-    'OKONKWO',
-    'IBRAHIM',
-    'DANJUMA',
-    'EZE',
-    'YUSUF',
-    'OGUNLEYE',
-    'NWOSU',
-    'ADEYEMI',
-    'OKAFOR',
-    'SULEIMAN',
-    'BALOGUN',
-    'UGOCHUKWU',
-    'ABUBAKAR',
-    'OLADIPO',
-    'MUSA',
-    'AKINOLA',
-    'NNADI',
-    'GARBA',
-    'EZEKIEL',
-    'OMOTAYO',
-    'ALABI',
-    'UDEH',
-    'SHEHU',
-    'FASHOLA',
-    'ONWUKA',
-    'LAWANI',
-    'DANGOTE',
-    'OBI',
-    'SANUSI',
-    'AYODELE',
-    'IGWE',
-    'UMAR',
-  ];
-
   const SUBJECT_COMBOS = [
     ['Use of English', 'Biology', 'Chemistry', 'Physics'],
     ['Use of English', 'Mathematics', 'Physics', 'Chemistry'],
@@ -109,12 +71,11 @@
     const roster = [];
     for (let i = 0; i < count; i++) {
       const idx = i + 1;
-      const surname = SURNAMES[(i + seedOffset) % SURNAMES.length];
       const isFemale = i % 2 === 1;
-      const given = isFemale
-        ? FIRST_NAMES_F[(i + seedOffset) % FIRST_NAMES_F.length]
-        : FIRST_NAMES_M[(i + seedOffset) % FIRST_NAMES_M.length];
-      const name = surname + ', ' + given;
+      const nameIdx = Math.floor(i / 2) + seedOffset;
+      const name = isFemale
+        ? FIRST_NAMES_F[nameIdx % FIRST_NAMES_F.length]
+        : FIRST_NAMES_M[nameIdx % FIRST_NAMES_M.length];
 
       const regBase = 202630000000 + ((seedOffset * 7919 + idx * 104729) % 69999999);
       const regSuffix = REG_SUFFIXES[(i + seedOffset) % REG_SUFFIXES.length];
@@ -275,7 +236,7 @@
         uploaded_at: null,
         downloaded_at: isoTodayAt(6, 15, 0),
         technical_issues_count: 2,
-        malpractice_count: 2,
+        malpractice_count: 3,
         overview: {
           status: 'NOT_STARTED',
           total_participants: 250,
@@ -696,6 +657,7 @@
         reason:
           'Invigilator observed candidate touching left ear repeatedly; search uncovered concealed magnetic micro-earpiece and active GSM module in pen pouch. Session terminated and exhibits logged.',
         login_values: [candidatesByExam['exam-1'][0].login_field],
+        is_batched: false,
         created_at: isoTodayAt(8, 22, 0),
         candidates: [
           {
@@ -709,12 +671,17 @@
         malpractice_code: 'Unauthorized Collusion & Screen Glancing',
         reason:
           'Candidate observed making deliberate physical gestures and peeking toward neighboring workstation. Issued caution and reseated to isolated proctor terminal.',
-        login_values: [candidatesByExam['exam-1'][1].login_field],
+        login_values: [candidatesByExam['exam-1'][1].login_field, candidatesByExam['exam-1'][2].login_field],
+        is_batched: true,
         created_at: isoTodayAt(8, 47, 0),
         candidates: [
           {
             name: candidatesByExam['exam-1'][1].name,
             login_value: candidatesByExam['exam-1'][1].login_field,
+          },
+          {
+            name: candidatesByExam['exam-1'][2].name,
+            login_value: candidatesByExam['exam-1'][2].login_field,
           },
         ],
       },
@@ -1241,7 +1208,7 @@
 
       roster.forEach(function (c, idx) {
         if (targets.has(String(c.login_field)) || targets.has(String(c.id))) {
-          const prevIp = c.current_ip || 'N/A';
+          const prevIp = c.current_ip || '';
           const swapNum = (c.ip_swaps ? c.ip_swaps.length : 0) + 1;
           const nextIp = '192.168.1.' + (210 + ((idx + swapNum * 7) % 40));
           if (!Array.isArray(c.ip_swaps)) c.ip_swaps = [];
@@ -1308,6 +1275,7 @@
         malpractice_code: malpracticeCode,
         reason: reason || 'Malpractice incident reported',
         login_values: Array.from(targets),
+        is_batched: matchedCandidates.length > 1 || targets.size > 1,
         created_at: new Date().toISOString(),
         candidates: matchedCandidates,
       };
