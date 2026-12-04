@@ -1931,7 +1931,10 @@
             reports = reports.filter(function (r) {
               const ex = MockStore.getExamById(r.assessment_id);
               const exName = getExamNameById(r.assessment_id).toLowerCase();
-              const meta = JambUI.formatSessionMeta(ex, r.created_at).toLowerCase();
+              const meta = [JambUI.formatSchedule(r.created_at), JambUI.formatSessionMeta(ex, r.created_at)]
+                .filter(Boolean)
+                .join(' • ')
+                .toLowerCase();
               return (
                 exName.includes(q) ||
                 meta.includes(q) ||
@@ -1960,6 +1963,9 @@
                 const ex = MockStore.getExamById(report.assessment_id);
                 const parsed = JambUI.parseTechnicalReport(report.report);
                 const sessionMeta = JambUI.formatSessionMeta(ex, report.created_at);
+                const subtitleText = [JambUI.formatSchedule(report.created_at), sessionMeta]
+                  .filter(Boolean)
+                  .join(' • ');
                 return (
                   '<div class="space-y-4">' +
                   '<div class="space-y-3">' +
@@ -1969,9 +1975,7 @@
                   JambUI.escapeHtml(getExamNameById(report.assessment_id)) +
                   '</h3>' +
                   '<p class="text-xs text-gray-500 mt-0.5">' +
-                  JambUI.escapeHtml(JambUI.formatSchedule(report.created_at)) +
-                  ' • ' +
-                  JambUI.escapeHtml(sessionMeta) +
+                  JambUI.escapeHtml(subtitleText) +
                   '</p>' +
                   '</div>' +
                   '</div>' +

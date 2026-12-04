@@ -650,20 +650,12 @@
     const examStartStr = (exam && (exam.start_date || (exam.overview && exam.overview.start_date))) || '';
     const dateStr = examStartStr || fallbackDate || '';
 
-    let dateLabel = '';
     let parsedStart = null;
 
     if (dateStr) {
       const d = new Date(dateStr);
       if (!isNaN(d.getTime())) {
         parsedStart = d;
-        dateLabel = d.toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: 'numeric',
-        });
-      } else {
-        dateLabel = String(dateStr);
       }
     }
 
@@ -698,8 +690,7 @@
       }
     }
 
-    const durationSegment = [durationText, timeRange].filter(Boolean).join(' ');
-    return [dateLabel, durationSegment].filter(Boolean).join(' • ');
+    return [durationText, timeRange].filter(Boolean).join(' ');
   }
 
   function formatSeatNumber(seatNo) {
