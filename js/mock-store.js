@@ -1,7 +1,7 @@
 (function (global) {
   'use strict';
 
-  const STORAGE_KEY = 'jamb_prototype_store_v7';
+  const STORAGE_KEY = 'jamb_prototype_store_v8';
 
   function isoTodayAt(hour, minute, dayOffset) {
     const d = new Date();
@@ -90,6 +90,7 @@
       let durationMins = 45 + ((i * 7) % 45);
       let loginTimes = [isoTodayAt(7, 30 + (i % 15), 0)];
       let ipSwaps = [];
+      let ipAddressHistory = null;
       let currentIp = initialIp;
       let isRescheduled = false;
       let hasMalpractice = false;
@@ -130,7 +131,29 @@
       }
 
       // Give realistic swap & login history on active/ended exams
-      if (examStatus !== 'NOT_STARTED' && (i === 2 || i === 16)) {
+      if (exam.id === 'exam-4' && i === 3) {
+        const ip1 = '192.168.1.142';
+        const ip2 = '192.168.1.178';
+        const ip3 = '192.168.1.215';
+        ipSwaps = [
+          { previousIp: initialIp, swappedIp: ip1 },
+          { previousIp: ip1, swappedIp: ip2 },
+          { previousIp: ip2, swappedIp: ip3 },
+        ];
+        currentIp = ip3;
+        loginTimes = [
+          isoTodayAt(7, 31, 0),
+          isoTodayAt(7, 44, 0),
+          isoTodayAt(8, 2, 0),
+          isoTodayAt(8, 19, 0),
+        ];
+        ipAddressHistory = [
+          { ip_address: initialIp, time: isoTodayAt(7, 31, 0) },
+          { ip_address: ip1, time: isoTodayAt(7, 44, 0) },
+          { ip_address: ip2, time: isoTodayAt(8, 2, 0) },
+          { ip_address: ip3, time: isoTodayAt(8, 19, 0) },
+        ];
+      } else if (examStatus !== 'NOT_STARTED' && (i === 2 || i === 16)) {
         const swappedIp = '192.168.1.' + (240 + i);
         ipSwaps = [{ previousIp: initialIp, swappedIp: swappedIp }];
         currentIp = swappedIp;
@@ -140,6 +163,7 @@
       if (loginTimes.length === 0) {
         currentIp = '';
         ipSwaps = [];
+        ipAddressHistory = [];
       }
 
       // Seed malpractice flags matching exam.malpractice_count
@@ -189,12 +213,14 @@
         ip_addresses:
           loginTimes.length === 0
             ? []
-            : ipSwaps.length > 0
-              ? [
-                  { ip_address: initialIp, time: isoTodayAt(7, 31, 0) },
-                  { ip_address: currentIp, time: isoTodayAt(7, 46, 0) },
-                ]
-              : [{ ip_address: initialIp, time: isoTodayAt(7, 31, 0) }],
+            : ipAddressHistory
+              ? ipAddressHistory
+              : ipSwaps.length > 0
+                ? [
+                    { ip_address: initialIp, time: isoTodayAt(7, 31, 0) },
+                    { ip_address: currentIp, time: isoTodayAt(7, 46, 0) },
+                  ]
+                : [{ ip_address: initialIp, time: isoTodayAt(7, 31, 0) }],
         online: online,
         login_field: loginField,
         end_time: status === 'ENDED' ? isoTodayAt(9, 15, 0) : null,
