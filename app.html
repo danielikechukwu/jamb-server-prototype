@@ -926,9 +926,9 @@
         if (st === 'STARTED') {
           badges.push('<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200/80">Started</span>');
         }
-        // if (resched === 'FORCED_RESCHEDULED') {
-        //   badges.push('<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-sky-50 text-sky-800 border border-sky-200/80">Force reschedule</span>');
-        // }
+        if (resched === 'FORCED_RESCHEDULED') {
+          badges.push('<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-sky-50 text-sky-800 border border-sky-200/80">Force reschedule</span>');
+        }
         if (resched === 'RESCHEDULED') {
           badges.push('<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-sky-50 text-sky-800 border border-sky-200/80">Reschedule</span>');
         }
@@ -1214,8 +1214,8 @@
           renderDownloadValidation();
           JambUI.toast.add({
             severity: 'success',
-            summary: 'Scheduler Switched',
-            detail: 'Active scheduler set to ' + selectedServer,
+            summary: 'Gateway Switched',
+            detail: 'Server gateway set to ' + selectedServer,
             life: 3000,
           });
         }, 250);

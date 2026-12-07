@@ -1177,7 +1177,8 @@
             '<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-emerald-50 text-emerald-800 border border-emerald-200/80">Uploaded</span>'
           );
         }
-        if (String(exam.reschedule_status || '').toUpperCase() === 'FORCED_RESCHEDULED') {
+        const reschedStatus = String(exam.reschedule_status || '').toUpperCase();
+        if (reschedStatus === 'FORCED_RESCHEDULED') {
           badges.push(
             '<span class="inline-flex items-center px-2.5 py-0.5 rounded text-[11px] font-bold uppercase bg-sky-50 text-sky-800 border border-sky-200/80">Force reschedule</span>'
           );
@@ -1190,9 +1191,9 @@
         const enableStart = Boolean(exam.enable_start_exam || ov.enable_start_exam);
         const enableEnd = Boolean(exam.enable_end_exam || ov.enable_end_exam);
         const enableForceReschedule = Boolean(
-          (exam.enable_force_reschedule || ov.enable_force_reschedule) &&
           rawStatus !== 'STARTED' &&
-          rawStatus !== 'ENDED'
+          rawStatus !== 'ENDED' &&
+          reschedStatus !== 'FORCED_RESCHEDULED'
         );
 
         const controls = [];
@@ -1744,8 +1745,8 @@
           renderFlowConfirmValidation();
           JambUI.toast.add({
             severity: 'success',
-            summary: 'Scheduler Switched',
-            detail: 'Active scheduler set to ' + selectedUploadServer,
+            summary: 'Gateway Switched',
+            detail: 'Server gateway set to ' + selectedUploadServer,
             life: 3000,
           });
         }, 250);
