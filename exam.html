@@ -2006,19 +2006,38 @@
             });
             renderHeroAndStats();
             renderCandidatesTable();
-          } else if (action === 'upload_exam') {
+          } else if (action === 'upload_exam' || action === 'upload_analytics') {
+            const isAnalytics = action === 'upload_analytics';
+            const uploadMeta = isAnalytics
+              ? {
+                  eventType: 'ANALYTICS_UPLOAD',
+                  errorTitle: 'Analytics Upload Failed',
+                  initDetail: 'Analytics data upload initiated in background. Progress will arrive later.',
+                  progressVerb: 'Uploading analytics data',
+                  completeVerb: 'Analytics data uploaded and verified by JAMB scheduler.',
+                  completeDetailPrefix: 'Analytics data uploaded for ',
+                }
+              : {
+                  eventType: 'EXAM_RESULT_UPLOAD',
+                  errorTitle: 'Exam Upload Failed',
+                  initDetail: 'Examination results upload initiated in background. Progress will arrive later.',
+                  progressVerb: 'Uploading encrypted candidate results',
+                  completeVerb: 'Examination results uploaded and verified by JAMB scheduler.',
+                  completeDetailPrefix: 'Responses uploaded for ',
+                };
+
             if (selectedUploadServer === 'OTHER' && customIp.toLowerCase() === 'fail') {
               const errMsg = 'Unable to reach server gateway at ' + customIp + '. Upload refused.';
               pushLiveEvent({
                 id: 0,
                 occur_at: new Date().toISOString(),
-                event_type: 'EXAM_RESULT_UPLOAD',
+                event_type: uploadMeta.eventType,
                 event_source: 'EXAM',
                 status: 'ERROR',
                 assessment_id: currentExamId,
                 data: null,
                 error_data: {
-                  error_title: 'Exam Upload Failed',
+                  error_title: uploadMeta.errorTitle,
                   error_message: errMsg,
                 },
               });
@@ -2036,7 +2055,7 @@
             JambUI.toast.add({
               severity: 'success',
               summary: 'Upload Initiated',
-              detail: 'Examination results upload initiated in background. Progress will arrive later.',
+              detail: uploadMeta.initDetail,
               life: 4000,
             });
 
@@ -2046,52 +2065,47 @@
             pushLiveEvent({
               id: Date.now(),
               occur_at: new Date().toISOString(),
-              event_type: 'EXAM_RESULT_UPLOAD',
+              event_type: uploadMeta.eventType,
               event_source: 'EXAM',
               status: 'NOTIFICATION',
-              title: 'EXAM_RESULT_UPLOAD',
+              title: uploadMeta.eventType,
               assessment_id: currentExamId,
               data: {
-                message: 'Uploading encrypted candidate results via ' + gateway + ' gateway...',
+                message: uploadMeta.progressVerb + ' via ' + gateway + ' gateway...',
               },
             });
 
             setTimeout(function () {
-              const uploadedExam = MockStore.markExamUploaded(currentExamId);
+              const targetExam = isAnalytics
+                ? MockStore.getExamById(currentExamId)
+                : MockStore.markExamUploaded(currentExamId);
               const examName =
-                (uploadedExam && uploadedExam.name) ||
+                (targetExam && targetExam.name) ||
                 document.getElementById('examHeroTitle').textContent ||
                 'Examination';
-              renderHeroAndStats();
+              if (!isAnalytics) {
+                renderHeroAndStats();
+              }
               setUploadIndicator(false);
               JambUI.toast.add({
                 severity: 'success',
                 summary: 'Upload Complete',
-                detail: 'Responses uploaded for ' + examName + '.',
+                detail: uploadMeta.completeDetailPrefix + examName + '.',
                 life: 4000,
               });
               pushLiveEvent({
                 id: Date.now() + 1,
                 occur_at: new Date().toISOString(),
-                event_type: 'EXAM_RESULT_UPLOAD',
+                event_type: uploadMeta.eventType,
                 event_source: 'EXAM',
                 status: 'SUCCESS',
                 title: 'Upload Complete',
                 assessment_id: currentExamId,
                 data: {
-                  message: 'Examination results uploaded and verified by JAMB scheduler.',
+                  message: uploadMeta.completeVerb,
                 },
               });
             }, 1800);
-          } else if (action === 'upload_analytics') {
-            setUploadIndicator(false);
-            flowModalEl.classList.add('hidden');
-            JambUI.toast.add({
-              severity: 'success',
-              summary: 'Analytics Uploaded',
-              detail: 'Analytics data uploaded successfully.',
-              life: 3500,
-            });
           }
         }, 450);
       });
