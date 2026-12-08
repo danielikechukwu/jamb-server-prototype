@@ -155,10 +155,15 @@
                 <div id="uploadMenuWrapper" class="hidden relative">
                   <button type="button" id="uploadMenuButton"
                     class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-jamb-card hover:bg-[#2d6247] border border-white/15 text-white transition-colors flex items-center gap-2 cursor-pointer focus:outline-none">
-                    <svg class="size-4 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="2.2">
+                    <svg id="uploadMenuIcon" class="size-4 text-emerald-300" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2.2">
                       <path stroke-linecap="round" stroke-linejoin="round"
                         d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                    </svg>
+                    <svg id="uploadMenuSpinner" class="hidden size-4 animate-spin text-emerald-300" fill="none"
+                      viewBox="0 0 24 24" aria-hidden="true">
+                      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                      <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
                     </svg>
                     <span>Upload</span>
                     <svg class="size-3.5 text-emerald-200 ml-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1934,6 +1939,19 @@
         if (e.target === flowModalEl) closeFlowModal();
       });
 
+      let activeUploadCount = 0;
+      const uploadMenuIconEl = document.getElementById('uploadMenuIcon');
+      const uploadMenuSpinnerEl = document.getElementById('uploadMenuSpinner');
+
+      function setUploadIndicator(active) {
+        activeUploadCount = Math.max(0, activeUploadCount + (active ? 1 : -1));
+        const isUploading = activeUploadCount > 0;
+        if (uploadMenuIconEl && uploadMenuSpinnerEl) {
+          uploadMenuIconEl.classList.toggle('hidden', isUploading);
+          uploadMenuSpinnerEl.classList.toggle('hidden', !isUploading);
+        }
+      }
+
       flowProceedBtn.addEventListener('click', function () {
         if (isConfirmLoading || (isUploadAction() && switchingUploadServer !== null)) return;
         if (isUploadAction() && selectedUploadServer === 'OTHER') {
@@ -1946,7 +1964,11 @@
 
         const action = confirmAction;
         const customIp = uploadOtherIpInput.value.trim();
+        const isUpload = action === 'upload_exam' || action === 'upload_analytics';
         setFlowConfirmLoading(true);
+        if (isUpload) {
+          setUploadIndicator(true);
+        }
 
         setTimeout(function () {
           setFlowConfirmLoading(false);
@@ -2006,6 +2028,7 @@
                 detail: errMsg,
                 life: 4000,
               });
+              setUploadIndicator(false);
               return;
             }
 
@@ -2013,7 +2036,7 @@
             JambUI.toast.add({
               severity: 'success',
               summary: 'Upload Initiated',
-              detail: 'Examination results upload initiated in background. Progress will arrive via live stream.',
+              detail: 'Examination results upload initiated in background. Progress will arrive later.',
               life: 4000,
             });
 
@@ -2036,6 +2059,7 @@
             setTimeout(function () {
               MockStore.markExamUploaded(currentExamId);
               renderHeroAndStats();
+              setUploadIndicator(false);
               pushLiveEvent({
                 id: Date.now() + 1,
                 occur_at: new Date().toISOString(),
@@ -2050,6 +2074,7 @@
               });
             }, 1800);
           } else if (action === 'upload_analytics') {
+            setUploadIndicator(false);
             flowModalEl.classList.add('hidden');
             JambUI.toast.add({
               severity: 'success',
