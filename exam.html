@@ -2057,9 +2057,19 @@
             });
 
             setTimeout(function () {
-              MockStore.markExamUploaded(currentExamId);
+              const uploadedExam = MockStore.markExamUploaded(currentExamId);
+              const examName =
+                (uploadedExam && uploadedExam.name) ||
+                document.getElementById('examHeroTitle').textContent ||
+                'Examination';
               renderHeroAndStats();
               setUploadIndicator(false);
+              JambUI.toast.add({
+                severity: 'success',
+                summary: 'Upload Complete',
+                detail: 'Responses uploaded for ' + examName + '.',
+                life: 4000,
+              });
               pushLiveEvent({
                 id: Date.now() + 1,
                 occur_at: new Date().toISOString(),
