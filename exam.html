@@ -654,7 +654,7 @@
           <h3 class="text-sm font-bold text-gray-900 m-0">Log Technical Report</h3>
         </div>
         <button type="button" id="closeLogReportBtn"
-          class="text-gray-400 hover:text-gray-700 size-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer"
+          class="text-gray-400 hover:text-gray-700 size-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label="Close modal">
           <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -667,24 +667,29 @@
           <label for="repTitleInput" class="block text-xs font-semibold text-gray-700 mb-1.5">Report Title</label>
           <input type="text" id="repTitleInput" data-disable-autofill autocomplete="off"
             placeholder="e.g. Session Technical Audit & Infrastructure Summary"
-            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 font-medium focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all" />
+            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 font-medium focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed" />
           <span id="repTitleError" class="hidden text-[11px] text-rose-500 mt-1 block"></span>
         </div>
         <div>
           <label for="repDetailsInput" class="block text-xs font-semibold text-gray-700 mb-1.5">Report Details</label>
           <textarea id="repDetailsInput" data-disable-autofill autocomplete="off" rows="5"
             placeholder="Document overall workstation uptime, LAN latency, power telemetry, and examination audit findings..."
-            class="w-full p-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all"></textarea>
+            class="w-full p-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed"></textarea>
           <span id="repDetailsError" class="hidden text-[11px] text-rose-500 mt-1 block"></span>
         </div>
         <div class="pt-3 border-t border-gray-100 flex items-center justify-end gap-2.5">
           <button type="button" id="cancelLogReportBtn"
-            class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">
+            class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
             Cancel
           </button>
-          <button type="submit"
-            class="px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all cursor-pointer">
-            Submit Report
+          <button type="submit" id="submitLogReportBtn"
+            class="px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <svg id="logReportSpinner" class="hidden animate-spin size-3.5 text-white" fill="none" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span>Submit Report</span>
           </button>
         </div>
       </form>
@@ -705,7 +710,7 @@
           <h3 class="text-sm font-bold text-gray-900 m-0">Log Technical Issue</h3>
         </div>
         <button type="button" id="closeLogIssueBtn"
-          class="text-gray-400 hover:text-gray-700 size-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer"
+          class="text-gray-400 hover:text-gray-700 size-7 rounded-lg flex items-center justify-center transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label="Close modal">
           <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -718,13 +723,13 @@
           <label for="issTitleInput" class="block text-xs font-semibold text-gray-700 mb-1.5">Issue Title</label>
           <input type="text" id="issTitleInput" data-disable-autofill autocomplete="off"
             placeholder="e.g. Workstation switch port intermittent packet drop on Pod 3"
-            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 font-medium focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all" />
+            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 font-medium focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed" />
           <span id="issTitleError" class="hidden text-[11px] text-rose-500 mt-1 block"></span>
         </div>
         <div>
           <label for="issCatInput" class="block text-xs font-semibold text-gray-700 mb-1.5">Category</label>
           <select id="issCatInput"
-            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 cursor-pointer">
+            class="w-full h-10 px-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 cursor-pointer disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed">
             <option value="">Select Category</option>
             <option value="Network & Connectivity">Network &amp; Connectivity</option>
             <option value="Hardware / Workstation">Hardware / Workstation</option>
@@ -737,17 +742,22 @@
           <label for="issDetailsInput" class="block text-xs font-semibold text-gray-700 mb-1.5">Issue Details</label>
           <textarea id="issDetailsInput" data-disable-autofill autocomplete="off" rows="4"
             placeholder="Describe the technical symptom, affected nodes, and remediation steps taken..."
-            class="w-full p-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all"></textarea>
+            class="w-full p-3.5 bg-white border border-gray-300 rounded-xl text-xs text-gray-900 placeholder-gray-400 focus:outline-none focus:border-jamb focus:ring-2 focus:ring-jamb/10 transition-all disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed"></textarea>
           <span id="issDetailsError" class="hidden text-[11px] text-rose-500 mt-1 block"></span>
         </div>
         <div class="pt-3 border-t border-gray-100 flex items-center justify-end gap-2.5">
           <button type="button" id="cancelLogIssueBtn"
-            class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer">
+            class="px-4 py-2 text-xs font-semibold text-gray-600 hover:text-gray-900 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
             Cancel
           </button>
-          <button type="submit"
-            class="px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all cursor-pointer">
-            Log Incident
+          <button type="submit" id="submitLogIssueBtn"
+            class="px-5 py-2.5 rounded-xl bg-jamb hover:bg-jamb-dark text-white font-semibold text-xs transition-all cursor-pointer inline-flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+            <svg id="logIssueSpinner" class="hidden animate-spin size-3.5 text-white" fill="none" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+            <span>Log Incident</span>
           </button>
         </div>
       </form>
@@ -2113,11 +2123,34 @@
       // ===================================================================
       // Modal 2: Log Technical Report
       // ===================================================================
+      function setModalFieldsLoading(controls, spinnerEl, loading) {
+        controls.forEach(function (el) {
+          if (el) el.disabled = loading;
+        });
+        if (spinnerEl) {
+          spinnerEl.classList.toggle('hidden', !loading);
+        }
+      }
+
       const logReportModalEl = document.getElementById('logReportModal');
       const repTitleInput = document.getElementById('repTitleInput');
       const repDetailsInput = document.getElementById('repDetailsInput');
       const repTitleError = document.getElementById('repTitleError');
       const repDetailsError = document.getElementById('repDetailsError');
+      const closeLogReportBtn = document.getElementById('closeLogReportBtn');
+      const cancelLogReportBtn = document.getElementById('cancelLogReportBtn');
+      const submitLogReportBtn = document.getElementById('submitLogReportBtn');
+      const logReportSpinner = document.getElementById('logReportSpinner');
+      let isLogReportLoading = false;
+
+      function setLogReportLoading(loading) {
+        isLogReportLoading = loading;
+        setModalFieldsLoading(
+          [repTitleInput, repDetailsInput, closeLogReportBtn, cancelLogReportBtn, submitLogReportBtn],
+          logReportSpinner,
+          loading
+        );
+      }
 
       function renderReportValidation() {
         const titleErr = reportTitleTouched && !repTitleInput.value.trim() ? 'Report title is required' : '';
@@ -2133,11 +2166,13 @@
         reportDetailsTouched = false;
         repTitleInput.value = '';
         repDetailsInput.value = '';
+        setLogReportLoading(false);
         renderReportValidation();
         logReportModalEl.classList.remove('hidden');
       }
 
       function closeLogReportModal() {
+        if (isLogReportLoading) return;
         logReportModalEl.classList.add('hidden');
       }
 
@@ -2156,28 +2191,33 @@
         renderReportValidation();
       });
 
-      document.getElementById('closeLogReportBtn').addEventListener('click', closeLogReportModal);
-      document.getElementById('cancelLogReportBtn').addEventListener('click', closeLogReportModal);
+      closeLogReportBtn.addEventListener('click', closeLogReportModal);
+      cancelLogReportBtn.addEventListener('click', closeLogReportModal);
       logReportModalEl.addEventListener('click', function (e) {
         if (e.target === logReportModalEl) closeLogReportModal();
       });
 
       document.getElementById('technicalReportForm').addEventListener('submit', function (e) {
         e.preventDefault();
+        if (isLogReportLoading) return;
         reportTitleTouched = true;
         reportDetailsTouched = true;
         if (!renderReportValidation()) return;
 
         const reportText = repTitleInput.value.trim() + '\n\n' + repDetailsInput.value.trim();
-        MockStore.saveTechnicalReport(currentExamId, reportText);
-        closeLogReportModal();
-        renderHeroAndStats();
-        JambUI.toast.add({
-          severity: 'success',
-          summary: 'Report Logged',
-          detail: 'Technical report submitted successfully.',
-          life: 3500,
-        });
+        setLogReportLoading(true);
+        setTimeout(function () {
+          setLogReportLoading(false);
+          MockStore.saveTechnicalReport(currentExamId, reportText);
+          closeLogReportModal();
+          renderHeroAndStats();
+          JambUI.toast.add({
+            severity: 'success',
+            summary: 'Report Logged',
+            detail: 'Technical report submitted successfully.',
+            life: 3500,
+          });
+        }, 450);
       });
 
       // ===================================================================
@@ -2190,6 +2230,20 @@
       const issTitleError = document.getElementById('issTitleError');
       const issCatError = document.getElementById('issCatError');
       const issDetailsError = document.getElementById('issDetailsError');
+      const closeLogIssueBtn = document.getElementById('closeLogIssueBtn');
+      const cancelLogIssueBtn = document.getElementById('cancelLogIssueBtn');
+      const submitLogIssueBtn = document.getElementById('submitLogIssueBtn');
+      const logIssueSpinner = document.getElementById('logIssueSpinner');
+      let isLogIssueLoading = false;
+
+      function setLogIssueLoading(loading) {
+        isLogIssueLoading = loading;
+        setModalFieldsLoading(
+          [issTitleInput, issCatSelect, issDetailsInput, closeLogIssueBtn, cancelLogIssueBtn, submitLogIssueBtn],
+          logIssueSpinner,
+          loading
+        );
+      }
 
       function renderIssueValidation() {
         const titleErr = issueTitleTouched && !issTitleInput.value.trim() ? 'Issue title is required' : '';
@@ -2209,11 +2263,13 @@
         issTitleInput.value = '';
         issCatSelect.value = '';
         issDetailsInput.value = '';
+        setLogIssueLoading(false);
         renderIssueValidation();
         logIssueModalEl.classList.remove('hidden');
       }
 
       function closeLogIssueModal() {
+        if (isLogIssueLoading) return;
         logIssueModalEl.classList.add('hidden');
       }
 
@@ -2240,29 +2296,35 @@
         renderIssueValidation();
       });
 
-      document.getElementById('closeLogIssueBtn').addEventListener('click', closeLogIssueModal);
-      document.getElementById('cancelLogIssueBtn').addEventListener('click', closeLogIssueModal);
+      closeLogIssueBtn.addEventListener('click', closeLogIssueModal);
+      cancelLogIssueBtn.addEventListener('click', closeLogIssueModal);
       logIssueModalEl.addEventListener('click', function (e) {
         if (e.target === logIssueModalEl) closeLogIssueModal();
       });
 
       document.getElementById('technicalIssueForm').addEventListener('submit', function (e) {
         e.preventDefault();
+        if (isLogIssueLoading) return;
         issueTitleTouched = true;
         issueCategoryTouched = true;
         issueDetailsTouched = true;
         if (!renderIssueValidation()) return;
 
+        const category = issCatSelect.value;
         const issueText = issTitleInput.value.trim() + ' - ' + issDetailsInput.value.trim();
-        MockStore.saveTechnicalIssue(currentExamId, issCatSelect.value, issueText);
-        closeLogIssueModal();
-        renderHeroAndStats();
-        JambUI.toast.add({
-          severity: 'success',
-          summary: 'Issue Logged',
-          detail: 'Technical incident logged successfully.',
-          life: 3500,
-        });
+        setLogIssueLoading(true);
+        setTimeout(function () {
+          setLogIssueLoading(false);
+          MockStore.saveTechnicalIssue(currentExamId, category, issueText);
+          closeLogIssueModal();
+          renderHeroAndStats();
+          JambUI.toast.add({
+            severity: 'success',
+            summary: 'Issue Logged',
+            detail: 'Technical incident logged successfully.',
+            life: 3500,
+          });
+        }, 450);
       });
 
       // ===================================================================
