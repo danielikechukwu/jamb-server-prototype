@@ -784,6 +784,10 @@
 
       MockStore.ensureDemoUser();
 
+      const simulateMode = (new URLSearchParams(window.location.search).get('simulate') || '')
+        .trim()
+        .toLowerCase();
+
       // State
       let searchQuery = '';
       let statusFilter = 'All';
@@ -1203,12 +1207,24 @@
         const srv = btn.getAttribute('data-server');
         if (!srv || srv === selectedServer) return;
 
+        const shouldFail = Boolean(e.shiftKey || simulateMode === 'switch-error');
         switchingServer = srv;
         renderDownloadServerGrid();
 
         setTimeout(function () {
-          const res = MockStore.switchSchedulerServer(srv);
+          const res = MockStore.switchSchedulerServer(srv, { simulateFailure: shouldFail });
           switchingServer = null;
+          if (!res.success) {
+            renderDownloadServerGrid();
+            renderDownloadValidation();
+            JambUI.toast.add({
+              severity: 'error',
+              summary: 'Switch Scheduler Failed',
+              detail: res.error || 'Failed to switch scheduler to ' + srv,
+              life: 4500,
+            });
+            return;
+          }
           selectedServer = res.endpoint || srv;
           renderDownloadServerGrid();
           renderDownloadValidation();
@@ -1373,7 +1389,7 @@
         const logContainer = document.getElementById('downloadLogStream');
 
         logContainer.innerHTML = '';
-        progressLabel.textContent = 'Connecting to gateway...';
+        progressLabel.textContent = 'Download request accepted. Awaiting progress stream...';
         progressPercent.textContent = '0%';
         progressBar.style.width = '0%';
         footerNote.className = 'text-[11px] text-gray-400';
@@ -1390,8 +1406,30 @@
             : 'Requesting exam package download from ' + gatewayLabel + '...'
         );
 
-        // Simulated error test case when user inputs "fail" in Custom IP
-        if (selectedServer === 'OTHER' && customIp.toLowerCase() === 'fail') {
+        const customIpLower = customIp.toLowerCase();
+        const isNoExamCase =
+          !isPassport &&
+          ((selectedServer === 'OTHER' && ['empty', 'none', 'no-exam'].includes(customIpLower)) ||
+            simulateMode === 'no-exam');
+        const isDownloadError =
+          (selectedServer === 'OTHER' && customIpLower === 'fail') ||
+          (isPassport && simulateMode === 'passport-error') ||
+          (!isPassport && simulateMode === 'exam-error');
+
+        if (isNoExamCase) {
+          downloadTimerIds.push(
+            setTimeout(function () {
+              isDownloading = false;
+              isDownloadCompleted = false;
+              progressLabel.textContent = 'There are no exams to download';
+              appendDownloadLogBubble('info', 'There are no exams to download');
+            }, 550)
+          );
+          return;
+        }
+
+        // Simulated error test case when user inputs "fail" in Custom IP or via simulate URL param
+        if (isDownloadError) {
           downloadTimerIds.push(
             setTimeout(function () {
               isDownloading = false;
@@ -1399,25 +1437,36 @@
               badgeEl.className =
                 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-rose-50 text-rose-800 border border-rose-200';
               badgeEl.innerHTML = '<span class="size-1.5 rounded-full bg-rose-500"></span><span>FAILED</span>';
-              progressLabel.textContent = 'Download failed';
-              appendDownloadLogBubble('error', 'Unable to reach server gateway at ' + customIp + '. Connection refused.');
+              if (isPassport) {
+                progressLabel.textContent = 'Download request accepted. Awaiting progress stream...';
+                appendDownloadLogBubble('error', 'Error downloading passport');
+              } else {
+                progressLabel.textContent = 'Download failed';
+                appendDownloadLogBubble(
+                  'error',
+                  'Unable to reach server gateway at ' + (customIp || selectedServer) + '. Connection refused.'
+                );
+              }
               footerNote.className = 'text-[11px] text-rose-600 font-medium';
               footerNote.textContent = isPassport
                 ? 'Passport download failed. Review the error above and try again.'
                 : 'Exam download failed. Review the error above and try again.';
               closeBtn.classList.remove('hidden');
-            }, 900)
+            }, 750)
           );
           return;
         }
 
+        const centreCode = (MockStore.getCurrentUser() && MockStore.getCurrentUser().username) || '10001';
         const steps = isPassport
           ? [
-            { delay: 450, type: 'info', progress: 20, text: 'Initiating Candidate Passport Download Process.' },
-            { delay: 1150, type: 'info', progress: 45, text: '1 passport archive available for download from ' + gatewayLabel + '.' },
-            { delay: 2050, type: 'info', progress: 72, text: 'Downloading biometric photo archive (250 candidate records).' },
-            { delay: 2950, type: 'info', progress: 90, text: 'Extracting passport assets and verifying SHA-256 checksums...' },
-            { delay: 3750, type: 'success', progress: 100, text: 'Candidate passports downloaded and verified successfully.', final: true },
+            {
+              delay: 900,
+              type: 'success',
+              progress: 100,
+              text: 'Centre ' + centreCode + ': 250 passport(s)',
+              final: true,
+            },
           ]
           : [
             { delay: 450, type: 'info', progress: 0, text: '4 exams available for download' },
@@ -1512,10 +1561,6 @@
         downloadPasswordTouched = true;
         if (!renderDownloadValidation()) return;
         startDownloadStream();
-      });
-
-      downloadModalEl.addEventListener('click', function (e) {
-        if (e.target === downloadModalEl) closeDownloadModal();
       });
 
       // ===================================================================
@@ -1632,9 +1677,6 @@
 
       closeConfirmModalBtn.addEventListener('click', closeConfirmModal);
       cancelConfirmBtn.addEventListener('click', closeConfirmModal);
-      confirmModalEl.addEventListener('click', function (e) {
-        if (e.target === confirmModalEl) closeConfirmModal();
-      });
 
       document.getElementById('confirmForm').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -1750,9 +1792,6 @@
 
       closeForceRescheduleBtn.addEventListener('click', closeForceRescheduleModal);
       cancelForceRescheduleBtn.addEventListener('click', closeForceRescheduleModal);
-      forceRescheduleModalEl.addEventListener('click', function (e) {
-        if (e.target === forceRescheduleModalEl) closeForceRescheduleModal();
-      });
 
       document.getElementById('forceRescheduleForm').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -2115,9 +2154,6 @@
       });
 
       document.getElementById('closeReportsDrawerBtn').addEventListener('click', closeReportsSidebar);
-      drawerBackdrop.addEventListener('click', function (e) {
-        if (e.target === drawerBackdrop) closeReportsSidebar();
-      });
 
       // Helper for eye toggle icons
       function syncEyeButton(btn, visible) {

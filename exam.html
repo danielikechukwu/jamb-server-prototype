@@ -1012,14 +1012,25 @@
 
       MockStore.ensureDemoUser();
 
+      const urlParams = new URLSearchParams(window.location.search);
+      const simulateMode = (urlParams.get('simulate') || '').trim().toLowerCase();
+      let examLoadError = false;
+
       // Resolve Exam ID from URL (?id= or ?exam=reschedule)
       function resolveExamIdFromUrl() {
-        const params = new URLSearchParams(window.location.search);
-        const directId = params.get('id');
-        if (directId && MockStore.getExamById(directId)) {
-          return directId;
+        if (simulateMode === 'detail-error' || urlParams.get('error') === '1') {
+          examLoadError = true;
+          return '';
         }
-        if (params.get('exam') === 'reschedule') {
+        const directId = urlParams.get('id');
+        if (directId !== null) {
+          if (directId && MockStore.getExamById(directId)) {
+            return directId;
+          }
+          examLoadError = true;
+          return '';
+        }
+        if (urlParams.get('exam') === 'reschedule') {
           return 'exam-reschedule';
         }
         const exams = MockStore.getExams();
@@ -1142,8 +1153,23 @@
       // Exam Hero, Badges, Action Buttons & 6 KPI Cards
       // ===================================================================
       function renderHeroAndStats() {
-        const exam = MockStore.getExamById(currentExamId);
-        if (!exam) return;
+        const exam = examLoadError || !currentExamId ? null : MockStore.getExamById(currentExamId);
+        if (!exam) {
+          document.getElementById('examHeroTitle').textContent = 'Examination Details';
+          document.getElementById('examHeroSchedule').textContent = 'Scheduled: --';
+          document.getElementById('examHeroBadges').innerHTML = '';
+          document.getElementById('examFlowControls').innerHTML = '';
+          document.getElementById('uploadMenuWrapper').classList.add('hidden');
+          document.getElementById('statTotalCandidates').textContent = '0';
+          document.getElementById('statTotalStarted').textContent = '0';
+          document.getElementById('statTotalEnded').textContent = '0';
+          document.getElementById('statBvmVerified').textContent = '0';
+          document.getElementById('statBvmPercent').textContent = '0%';
+          document.getElementById('statRescheduled').textContent = '0';
+          document.getElementById('statFlagged').textContent = '0';
+          document.getElementById('allCandidatesOption').textContent = 'All Candidates (0)';
+          return;
+        }
 
         document.getElementById('examHeroTitle').textContent = exam.name;
         document.getElementById('examHeroSchedule').textContent =
@@ -1309,6 +1335,7 @@
       }
 
       function getFilteredCandidates() {
+        if (examLoadError || !currentExamId) return [];
         const list = MockStore.getCandidatesForExam(currentExamId);
         const q = searchQuery.trim().toLowerCase();
 
@@ -1393,8 +1420,13 @@
         updateMasterCheckboxAndBulkToolbar(paged);
 
         if (paged.length === 0) {
+          const emptyMsg = examLoadError
+            ? 'Failed to load examination details.'
+            : 'No candidate(s) found.';
           tbody.innerHTML =
-            '<tr><td colspan="8" class="py-10 text-center text-gray-400"><span>No candidate(s) found.</span></td></tr>';
+            '<tr><td colspan="8" class="py-10 text-center text-gray-400"><span>' +
+            emptyMsg +
+            '</span></td></tr>';
         } else {
           tbody.innerHTML = paged
             .map(function (c) {
@@ -1743,7 +1775,8 @@
         const srv = btn.getAttribute('data-upload-server');
         if (!srv || srv === selectedUploadServer) return;
 
-        if (srv !== 'OTHER') {
+        const shouldFail = Boolean(e.shiftKey || simulateMode === 'switch-error');
+        if (!shouldFail && srv !== 'OTHER') {
           uploadOtherIpInput.value = '';
           uploadOtherIpTouched = false;
         }
@@ -1752,10 +1785,21 @@
         flowProceedBtn.disabled = true;
 
         setTimeout(function () {
-          const res = MockStore.switchSchedulerServer(srv);
+          const res = MockStore.switchSchedulerServer(srv, { simulateFailure: shouldFail });
           switchingUploadServer = null;
-          selectedUploadServer = res.endpoint || srv;
           flowProceedBtn.disabled = false;
+          if (!res.success) {
+            renderUploadServerGrid();
+            renderFlowConfirmValidation();
+            JambUI.toast.add({
+              severity: 'error',
+              summary: 'Switch Scheduler Failed',
+              detail: res.error || 'Failed to switch scheduler to ' + srv,
+              life: 4500,
+            });
+            return;
+          }
+          selectedUploadServer = res.endpoint || srv;
           renderUploadServerGrid();
           renderFlowConfirmValidation();
           JambUI.toast.add({
@@ -1945,9 +1989,6 @@
 
       closeFlowConfirmBtn.addEventListener('click', closeFlowModal);
       cancelFlowConfirmBtn.addEventListener('click', closeFlowModal);
-      flowModalEl.addEventListener('click', function (e) {
-        if (e.target === flowModalEl) closeFlowModal();
-      });
 
       let activeUploadCount = 0;
       const uploadMenuIconEl = document.getElementById('uploadMenuIcon');
@@ -2193,9 +2234,6 @@
 
       closeLogReportBtn.addEventListener('click', closeLogReportModal);
       cancelLogReportBtn.addEventListener('click', closeLogReportModal);
-      logReportModalEl.addEventListener('click', function (e) {
-        if (e.target === logReportModalEl) closeLogReportModal();
-      });
 
       document.getElementById('technicalReportForm').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -2298,9 +2336,6 @@
 
       closeLogIssueBtn.addEventListener('click', closeLogIssueModal);
       cancelLogIssueBtn.addEventListener('click', closeLogIssueModal);
-      logIssueModalEl.addEventListener('click', function (e) {
-        if (e.target === logIssueModalEl) closeLogIssueModal();
-      });
 
       document.getElementById('technicalIssueForm').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -2487,9 +2522,6 @@
 
       closeCandBtn.addEventListener('click', closeCandidateActionModal);
       cancelCandBtn.addEventListener('click', closeCandidateActionModal);
-      candModalEl.addEventListener('click', function (e) {
-        if (e.target === candModalEl) closeCandidateActionModal();
-      });
 
       confirmCandBtn.addEventListener('click', function () {
         if (isCandidateActionLoading || candidateActionTargetIds.length === 0) return;
@@ -2715,9 +2747,6 @@
 
       closeForceRescheduleBtn.addEventListener('click', closeForceRescheduleModal);
       cancelForceRescheduleBtn.addEventListener('click', closeForceRescheduleModal);
-      forceRescheduleModalEl.addEventListener('click', function (e) {
-        if (e.target === forceRescheduleModalEl) closeForceRescheduleModal();
-      });
 
       document.getElementById('forceRescheduleForm').addEventListener('submit', function (e) {
         e.preventDefault();
@@ -3360,6 +3389,15 @@
         syncLiveWidgetExpansionUI();
         renderLiveFeedList();
         initLiveFeedDragging();
+        if (examLoadError) {
+          JambUI.toast.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Error loading exam detail',
+            life: 4500,
+          });
+          return;
+        }
         startSimulatedLiveStream();
       });
     })();

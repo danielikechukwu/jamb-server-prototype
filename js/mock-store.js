@@ -891,9 +891,16 @@
       return clone(state.scheduler);
     },
 
-    switchSchedulerServer: function (server) {
+    switchSchedulerServer: function (server, opts) {
       const state = loadState();
       const normalized = String(server || 'MTN').trim().toUpperCase();
+      if (opts && opts.simulateFailure) {
+        return {
+          success: false,
+          endpoint: normalized,
+          error: 'Failed to switch scheduler to ' + normalized,
+        };
+      }
       state.scheduler.activeServer = normalized;
       if (!state.scheduler.availableServers.includes(normalized)) {
         state.scheduler.availableServers.push(normalized);
