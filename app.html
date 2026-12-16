@@ -1407,10 +1407,15 @@
         );
 
         const customIpLower = customIp.toLowerCase();
+        const centreCode = (MockStore.getCurrentUser() && MockStore.getCurrentUser().username) || '10001';
         const isNoExamCase =
           !isPassport &&
           ((selectedServer === 'OTHER' && ['empty', 'none', 'no-exam'].includes(customIpLower)) ||
             simulateMode === 'no-exam');
+        const isNoPassportCase =
+          isPassport &&
+          ((selectedServer === 'OTHER' && ['empty', 'none', 'no-passport'].includes(customIpLower)) ||
+            simulateMode === 'no-passport');
         const isDownloadError =
           (selectedServer === 'OTHER' && customIpLower === 'fail') ||
           (isPassport && simulateMode === 'passport-error') ||
@@ -1423,6 +1428,17 @@
               isDownloadCompleted = false;
               progressLabel.textContent = 'There are no exams to download';
               appendDownloadLogBubble('info', 'There are no exams to download');
+            }, 550)
+          );
+          return;
+        }
+
+        if (isNoPassportCase) {
+          downloadTimerIds.push(
+            setTimeout(function () {
+              isDownloading = false;
+              isDownloadCompleted = false;
+              appendDownloadLogBubble('info', 'Centre ' + centreCode + ': passports are already up to date');
             }, 550)
           );
           return;
@@ -1457,7 +1473,6 @@
           return;
         }
 
-        const centreCode = (MockStore.getCurrentUser() && MockStore.getCurrentUser().username) || '10001';
         const steps = isPassport
           ? [
             {
