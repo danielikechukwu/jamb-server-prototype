@@ -102,7 +102,7 @@
                 aria-haspopup="true">
                 <div id="headerUserInitials"
                   class="size-8 rounded-full bg-white/20 border border-white/30 text-white font-bold text-xs flex items-center justify-center shrink-0">
-                  DA
+                  TO
                 </div>
                 <div class="hidden sm:flex flex-col text-left">
                   <span id="headerUserTitle" class="text-xs font-semibold text-white leading-tight">Centre 10001</span>
@@ -828,7 +828,7 @@
       // ===================================================================
       function renderUserHeader() {
         const user = MockStore.getCurrentUser();
-        const initials = MockStore.getUserInitials() || 'DA';
+        const initials = MockStore.getUserInitials() || 'TO';
         const stateLabel = MockStore.getUserState() || 'Abuja';
         const title = 'Centre ' + ((user && user.username) || '10001');
 

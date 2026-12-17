@@ -1083,7 +1083,7 @@
       // ===================================================================
       function renderUserHeader() {
         const user = MockStore.getCurrentUser();
-        const initials = MockStore.getUserInitials() || 'DA';
+        const initials = MockStore.getUserInitials() || 'TO';
         const stateLabel = MockStore.getUserState() || 'Abuja';
         const title = 'Centre ' + ((user && user.username) || '10001');
 
@@ -2061,21 +2061,21 @@
             const isAnalytics = action === 'upload_analytics';
             const uploadMeta = isAnalytics
               ? {
-                  eventType: 'ANALYTICS_UPLOAD',
-                  errorTitle: 'Analytics Upload Failed',
-                  initDetail: 'Analytics data upload initiated in background. Progress will arrive later.',
-                  progressVerb: 'Uploading analytics data',
-                  completeVerb: 'Analytics data uploaded and verified by JAMB scheduler.',
-                  completeDetailPrefix: 'Analytics data uploaded for ',
-                }
+                eventType: 'ANALYTICS_UPLOAD',
+                errorTitle: 'Analytics Upload Failed',
+                initDetail: 'Analytics data upload initiated in background. Progress will arrive later.',
+                progressVerb: 'Uploading analytics data',
+                completeVerb: 'Analytics data uploaded and verified by JAMB scheduler.',
+                completeDetailPrefix: 'Analytics data uploaded for ',
+              }
               : {
-                  eventType: 'EXAM_RESULT_UPLOAD',
-                  errorTitle: 'Exam Upload Failed',
-                  initDetail: 'Examination results upload initiated in background. Progress will arrive later.',
-                  progressVerb: 'Uploading encrypted candidate results',
-                  completeVerb: 'Examination results uploaded and verified by JAMB scheduler.',
-                  completeDetailPrefix: 'Responses uploaded for ',
-                };
+                eventType: 'EXAM_RESULT_UPLOAD',
+                errorTitle: 'Exam Upload Failed',
+                initDetail: 'Examination results upload initiated in background. Progress will arrive later.',
+                progressVerb: 'Uploading encrypted candidate results',
+                completeVerb: 'Examination results uploaded and verified by JAMB scheduler.',
+                completeDetailPrefix: 'Responses uploaded for ',
+              };
 
             if (selectedUploadServer === 'OTHER' && customIp.toLowerCase() === 'fail') {
               const errMsg = 'Unable to reach server gateway at ' + customIp + '. Upload refused.';
